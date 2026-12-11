@@ -1,0 +1,26 @@
+# M13.1 upper-floor stairwell coordination outline
+# Units metres; global coordinates; planning-only lines at Z=3.781.
+# The void polygon is deliberately represented as three adjoining rectangles.
+# This is NOT a slab cutout mesh; do not use as a boolean cutter without review.
+o M13_Stairwell_Void_Plan
+v 12.700 8.800 3.781
+v 13.700 8.800 3.781
+v 13.700 11.320 3.781
+v 12.700 11.320 3.781
+l 1 2 3 4 1
+v 12.700 11.320 3.781
+v 14.900 11.320 3.781
+v 14.900 12.420 3.781
+v 12.700 12.420 3.781
+l 5 6 7 8 5
+v 13.900 9.900 3.781
+v 14.900 9.900 3.781
+v 14.900 12.420 3.781
+v 13.900 12.420 3.781
+l 9 10 11 12 9
+o M13_Upper_Arrival_Landing
+v 13.900 8.800 3.781
+v 14.900 8.800 3.781
+v 14.900 9.900 3.781
+v 13.900 9.900 3.781
+l 13 14 15 16 13
