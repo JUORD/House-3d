@@ -20,7 +20,7 @@ Status: **Initial zoning created; geometric containment and non-overlap checks p
 | Gym | 16.0..20.0; 5.2..9.2 | 16.0 m² |
 | Open kitchen | 16.0..21.8; 9.4..12.6 | 18.56 m² |
 | Guest bathroom | 8.2..10.2; 11.4..13.4 | 4.0 m² |
-| Laundry / storage | 8.2..10.8; 13.6..16.6 | 7.5 m² |
+| Laundry / storage | 8.2..10.8; 13.6..16.6 | 7.8 m² |
 | Guest bedroom | 11.0..15.0; 14.0..18.5 | 18.0 m² |
 | Dining | 16.0..20.2; 12.8..16.0 | 13.44 m² |
 | Living | 15.2..21.8; 16.2..20.8 | 30.36 m² |
@@ -33,7 +33,7 @@ The guest bedroom and living room are intentionally near the rear half, while gy
 | Walk-in wardrobe | 11.2..14.1; 5.2..8.3 | 8.99 m² |
 | Luxury ensuite | 10.2..14.1; 8.5..12.5 | 15.6 m² |
 | Master bedroom + PC zone | 14.2..20.8; 5.2..11.3 | 40.26 m² |
-| Linen / storage | 14.0..16.0; 11.5..13.5 | 4.0 m² |
+| Linen / storage | 14.2..16.2; 11.5..13.5 | 4.0 m² |
 | Stair / landing | 9.2..13.8; 12.8..16.8 | 18.4 m² |
 | Relaxation lounge | 16.2..20.8; 12.5..16.4 | 17.94 m² |
 | Circulation hall | 14.0..16.0; 13.7..16.8 | 6.2 m² |
