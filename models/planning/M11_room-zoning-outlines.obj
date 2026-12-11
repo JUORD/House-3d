@@ -84,28 +84,30 @@ l 37 38 39 40 37
 # Upper-floor revised zoning v0.2: stair aligned with ground core
 # Conceptual room outlines only; global coordinates.
 
+# Upper floor revised v0.3: explicit west access route to wardrobe and ensuite
+
 o UF_WalkIn_Wardrobe
 g UF_WalkIn_Wardrobe
 v 9.2 5.2 3.781
-v 12.4 5.2 3.781
-v 12.4 8.3 3.781
+v 11.6 5.2 3.781
+v 11.6 8.3 3.781
 v 9.2 8.3 3.781
 l 41 42 43 44 41
 
 o UF_Luxury_Ensuite
 g UF_Luxury_Ensuite
 v 9.2 8.5 3.781
-v 12.4 8.5 3.781
-v 12.4 12.5 3.781
+v 11.6 8.5 3.781
+v 11.6 12.5 3.781
 v 9.2 12.5 3.781
 l 45 46 47 48 45
 
-o UF_Master_Bedroom_PC
-g UF_Master_Bedroom_PC
-v 15.2 5.2 3.781
-v 20.8 5.2 3.781
-v 20.8 12.5 3.781
-v 15.2 12.5 3.781
+o UF_West_Access_Corridor
+g UF_West_Access_Corridor
+v 11.7 5.2 3.781
+v 12.7 5.2 3.781
+v 12.7 12.5 3.781
+v 11.7 12.5 3.781
 l 49 50 51 52 49
 
 o UF_Front_Circulation_Hall
@@ -116,13 +118,29 @@ v 15 8.8 3.781
 v 12.7 8.8 3.781
 l 53 54 55 56 53
 
+o UF_Master_Bedroom_PC
+g UF_Master_Bedroom_PC
+v 15.2 5.2 3.781
+v 20.8 5.2 3.781
+v 20.8 12.5 3.781
+v 15.2 12.5 3.781
+l 57 58 59 60 57
+
 o UF_Linen_Storage
 g UF_Linen_Storage
-v 12.7 12.6 3.781
+v 11.7 12.6 3.781
 v 15 12.6 3.781
+v 15 14.5 3.781
+v 11.7 14.5 3.781
+l 61 62 63 64 61
+
+o UF_Rear_Circulation_Hall
+g UF_Rear_Circulation_Hall
+v 11.7 14.6 3.781
 v 15 14.6 3.781
-v 12.7 14.6 3.781
-l 57 58 59 60 57
+v 15 16.8 3.781
+v 11.7 16.8 3.781
+l 65 66 67 68 65
 
 o UF_Relaxation_Lounge
 g UF_Relaxation_Lounge
@@ -130,12 +148,4 @@ v 15.2 13 3.781
 v 20.8 13 3.781
 v 20.8 16.4 3.781
 v 15.2 16.4 3.781
-l 61 62 63 64 61
-
-o UF_Rear_Circulation_Hall
-g UF_Rear_Circulation_Hall
-v 12.7 14.8 3.781
-v 15 14.8 3.781
-v 15 16.8 3.781
-v 12.7 16.8 3.781
-l 65 66 67 68 65
+l 69 70 71 72 69
