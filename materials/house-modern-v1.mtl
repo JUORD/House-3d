@@ -140,3 +140,24 @@ Kd 0.91 0.90 0.85
 Ks 0.18 0.18 0.18
 Ns 24
 illum 2
+
+newmtl PathLight
+Ka 0.45 0.42 0.30
+Kd 0.92 0.78 0.48
+Ks 0.35 0.32 0.24
+Ns 65
+illum 2
+
+newmtl FlowerPink
+Ka 0.28 0.08 0.16
+Kd 0.82 0.22 0.48
+Ks 0.18 0.12 0.16
+Ns 22
+illum 2
+
+newmtl FlowerGold
+Ka 0.30 0.22 0.05
+Kd 0.95 0.68 0.12
+Ks 0.18 0.14 0.05
+Ns 22
+illum 2
