@@ -1,0 +1,16 @@
+# House-3d M01 — Site boundary
+# Units: metres (1 OBJ unit = 1 metre)
+# Site coordinate frame: origin at front-left plot corner.
+# X = plot width, Y = plot depth, Z = elevation.
+# Plot dimensions: 30 m x 30 m.
+# This file is a boundary wireframe only; it does not define a building setback.
+
+o Site_Boundary_30x30m
+v 0.000000 0.000000 0.000000
+v 30.000000 0.000000 0.000000
+v 30.000000 30.000000 0.000000
+v 0.000000 30.000000 0.000000
+l 1 2
+l 2 3
+l 3 4
+l 4 1
