@@ -13,6 +13,8 @@ Ks 0.08 0.08 0.08
 Ns 12
 illum 2
 map_Kd ../textures/concrete-seamless.ppm
+bump -bm 0.12 ../textures/concrete-height.ppm
+map_Ns ../textures/concrete-shininess.ppm
 
 newmtl Stone
 Ka 0.30 0.31 0.30
@@ -21,6 +23,8 @@ Ks 0.12 0.12 0.12
 Ns 24
 illum 2
 map_Kd ../textures/stone-seamless.ppm
+bump -bm 0.12 ../textures/stone-height.ppm
+map_Ns ../textures/stone-shininess.ppm
 
 newmtl Wood
 Ka 0.24 0.13 0.07
@@ -29,6 +33,8 @@ Ks 0.16 0.12 0.08
 Ns 28
 illum 2
 map_Kd ../textures/wood-seamless.ppm
+bump -bm 0.12 ../textures/wood-height.ppm
+map_Ns ../textures/wood-shininess.ppm
 
 newmtl DarkMetal
 Ka 0.06 0.07 0.08
@@ -52,6 +58,8 @@ Ks 0.03 0.03 0.03
 Ns 8
 illum 2
 map_Kd ../textures/grass-seamless.ppm
+bump -bm 0.12 ../textures/grass-height.ppm
+map_Ns ../textures/grass-shininess.ppm
 
 newmtl Water
 Ka 0.02 0.12 0.18
@@ -68,6 +76,8 @@ Ks 0.05 0.05 0.05
 Ns 10
 illum 2
 map_Kd ../textures/fabric-seamless.ppm
+bump -bm 0.12 ../textures/fabric-height.ppm
+map_Ns ../textures/fabric-shininess.ppm
 
 newmtl Upholstery
 Ka 0.14 0.16 0.17
@@ -118,6 +128,8 @@ Ks 0.22 0.22 0.22
 Ns 48
 illum 2
 map_Kd ../textures/tile-seamless.ppm
+bump -bm 0.12 ../textures/tile-height.ppm
+map_Ns ../textures/tile-shininess.ppm
 
 newmtl Steel
 Ka 0.18 0.19 0.20
