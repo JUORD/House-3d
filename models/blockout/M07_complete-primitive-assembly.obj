@@ -1,0 +1,216 @@
+# House-3d | M07 complete primitive blockout assembly
+# Units: metres. Site global coordinate system; front at Y=0, rear at Y=30.
+# M02 and M03 translated by (+8,+5,0) to match M04/M05 global placement.
+# Reference blocks are deliberately retained as named OBJ objects/groups.
+
+# House-3d M01 — Site boundary
+# Units: metres (1 OBJ unit = 1 metre)
+# Site coordinate frame: origin at front-left plot corner.
+# X = plot width, Y = plot depth, Z = elevation.
+# Plot dimensions: 30 m x 30 m.
+# This file is a boundary wireframe only; it does not define a building setback.
+o Site_Boundary_30x30m
+v 0.000000 0.000000 0.000000
+v 30.000000 0.000000 0.000000
+v 30.000000 30.000000 0.000000
+v 0.000000 30.000000 0.000000
+l 1 2
+l 2 3
+l 3 4
+l 4 1
+
+# House-3d | M02 ground-floor massing block
+# Units: metres (1 OBJ unit = 1 m)
+# Local building coordinates: X=width, Y=depth, Z=height
+# Preliminary massing height only; not a construction dimension.
+o M02_Ground_Floor_Block_14x16x3_6m
+v 8.000000 5.000000 0.000000
+v 22.000000 5.000000 0.000000
+v 22.000000 21.000000 0.000000
+v 8.000000 21.000000 0.000000
+v 8.000000 5.000000 3.600000
+v 22.000000 5.000000 3.600000
+v 22.000000 21.000000 3.600000
+v 8.000000 21.000000 3.600000
+g Ground_Floor_Massing
+f 5 8 7 6
+f 9 10 11 12
+f 5 6 10 9
+f 6 7 11 10
+f 7 8 12 11
+f 8 5 9 12
+
+# House-3d | M03 upper-floor massing block | Option B
+# Units: metres (1 OBJ unit = 1 m)
+# Global site/building coordinates: X=width, Y=depth (front at 0), Z=height
+# Upper floor footprint: X=1..13, Y=0..12; set back 4 m from rear edge Y=16.
+# Provisional vertical placement: base Z=3.6 m, top Z=6.9 m (3.3 m block height).
+# No openings, rooms, facade, furniture, or materials.
+o M03_Upper_Floor_Option_B_12x12x3_3m
+v 9.000000 5.000000 3.600000
+v 21.000000 5.000000 3.600000
+v 21.000000 17.000000 3.600000
+v 9.000000 17.000000 3.600000
+v 9.000000 5.000000 6.900000
+v 21.000000 5.000000 6.900000
+v 21.000000 17.000000 6.900000
+v 9.000000 17.000000 6.900000
+g Upper_Floor_Massing_Option_B
+f 13 16 15 14
+f 17 18 19 20
+f 13 14 18 17
+f 14 15 19 18
+f 15 16 20 19
+f 16 13 17 20
+
+# House-3d | M04 terrace and pool placeholders
+# Units: metres (1 OBJ unit = 1 m)
+# Site coordinates: X=0..30, Y=0..30; front at Y=0, rear at Y=30.
+# Building placement assumption for site coordination: ground floor X=8..22, Y=5..21.
+# Upper floor placement: X=9..21, Y=5..17.
+# Terrace is a simple roof-deck placeholder on the ground-floor roof.
+# Pool is a ground-level placeholder behind the house.
+# No water surface, coping, steps, privacy walls, or materials are modeled.
+o M04_Rear_Terrace_Placeholder_14x4
+v 8.000000 17.000000 3.600000
+v 22.000000 17.000000 3.600000
+v 22.000000 21.000000 3.600000
+v 8.000000 21.000000 3.600000
+v 8.000000 17.000000 3.750000
+v 22.000000 17.000000 3.750000
+v 22.000000 21.000000 3.750000
+v 8.000000 21.000000 3.750000
+g Rear_Terrace_Placeholder
+f 21 24 23 22
+f 25 26 27 28
+f 21 22 26 25
+f 22 23 27 26
+f 23 24 28 27
+f 24 21 25 28
+o M04_Rear_Pool_Placeholder_10x4
+v 10.000000 23.000000 0.000000
+v 20.000000 23.000000 0.000000
+v 20.000000 27.000000 0.000000
+v 10.000000 27.000000 0.000000
+v 10.000000 23.000000 0.500000
+v 20.000000 23.000000 0.500000
+v 20.000000 27.000000 0.500000
+v 10.000000 27.000000 0.500000
+g Rear_Pool_Placeholder
+f 29 32 31 30
+f 33 34 35 36
+f 29 30 34 33
+f 30 31 35 34
+f 31 32 36 35
+f 32 29 33 36
+
+# House-3d | M05 single-car garage and access placeholders
+# Units: metres. Global site coordinates: X=0..30, Y=0..30, Z vertical.
+# Front/street is Y=0. House ground-floor footprint: X=8..22, Y=5..21.
+# Garage zone is internal to the ground-floor footprint at the front-left.
+# Solid zone block is a temporary volume marker, not a finished room wall.
+# Driveway is a simple ground-level slab placeholder.
+o M05_Single_Car_Garage_Zone_3p5x6
+v 8.500000 5.000000 0.000000
+v 12.000000 5.000000 0.000000
+v 12.000000 11.000000 0.000000
+v 8.500000 11.000000 0.000000
+v 8.500000 5.000000 3.000000
+v 12.000000 5.000000 3.000000
+v 12.000000 11.000000 3.000000
+v 8.500000 11.000000 3.000000
+g Garage_Zone
+f 37 40 39 38
+f 41 42 43 44
+f 37 38 42 41
+f 38 39 43 42
+f 39 40 44 43
+f 40 37 41 44
+o M05_Driveway_Access_3p5x5
+v 8.500000 0.000000 0.000000
+v 12.000000 0.000000 0.000000
+v 12.000000 5.000000 0.000000
+v 8.500000 5.000000 0.000000
+v 8.500000 0.000000 0.120000
+v 12.000000 0.000000 0.120000
+v 12.000000 5.000000 0.120000
+v 8.500000 5.000000 0.120000
+g Driveway_Access
+f 45 48 47 46
+f 49 50 51 52
+f 45 46 50 49
+f 46 47 51 50
+f 47 48 52 51
+f 48 45 49 52
+
+# House-3d | M06 vertical level and total-height datum markers
+# Units: metres. Marker objects are reference geometry, not building structure.
+# Site coordinates: X=0..30, Y=0..30, Z vertical.
+# Datum mast is placed outside the house footprint near the front-left site corner.
+# Levels: ground = 0.00 m; ground-floor roof/upper-floor base = 3.60 m;
+# upper-floor roof = 6.90 m. Total preliminary massing height = 6.90 m.
+o M06_Datum_Mast
+v 1.000000 28.000000 0.000000
+v 1.080000 28.000000 0.000000
+v 1.080000 28.080000 0.000000
+v 1.000000 28.080000 0.000000
+v 1.000000 28.000000 7.050000
+v 1.080000 28.000000 7.050000
+v 1.080000 28.080000 7.050000
+v 1.000000 28.080000 7.050000
+g Vertical_Datum_Mast
+f 53 56 55 54
+f 57 58 59 60
+f 53 54 58 57
+f 54 55 59 58
+f 55 56 60 59
+f 56 53 57 60
+o M06_Level_00_Ground_Marker
+v 0.850000 27.850000 0.000000
+v 1.250000 27.850000 0.000000
+v 1.250000 28.250000 0.000000
+v 0.850000 28.250000 0.000000
+v 0.850000 27.850000 0.120000
+v 1.250000 27.850000 0.120000
+v 1.250000 28.250000 0.120000
+v 0.850000 28.250000 0.120000
+g Level_00_00m
+f 61 64 63 62
+f 65 66 67 68
+f 61 62 66 65
+f 62 63 67 66
+f 63 64 68 67
+f 64 61 65 68
+o M06_Level_01_Ground_Roof_3p60_Marker
+v 0.850000 27.850000 3.600000
+v 1.250000 27.850000 3.600000
+v 1.250000 28.250000 3.600000
+v 0.850000 28.250000 3.600000
+v 0.850000 27.850000 3.720000
+v 1.250000 27.850000 3.720000
+v 1.250000 28.250000 3.720000
+v 0.850000 28.250000 3.720000
+g Level_01_3p60m
+f 69 72 71 70
+f 73 74 75 76
+f 69 70 74 73
+f 70 71 75 74
+f 71 72 76 75
+f 72 69 73 76
+o M06_Level_02_Upper_Roof_6p90_Marker
+v 0.850000 27.850000 6.900000
+v 1.250000 27.850000 6.900000
+v 1.250000 28.250000 6.900000
+v 0.850000 28.250000 6.900000
+v 0.850000 27.850000 7.020000
+v 1.250000 27.850000 7.020000
+v 1.250000 28.250000 7.020000
+v 0.850000 28.250000 7.020000
+g Level_02_6p90m
+f 77 80 79 78
+f 81 82 83 84
+f 77 78 82 81
+f 78 79 83 82
+f 79 80 84 83
+f 80 77 81 84
+
