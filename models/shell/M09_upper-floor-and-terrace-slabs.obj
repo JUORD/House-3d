@@ -1,0 +1,41 @@
+# House-3d | M09 upper-floor and rear-terrace slabs
+# Units: metres. Site-global coordinates.
+# Both slabs are separate adjacent components at the same structural level.
+# Provisional slab thickness: 0.18 m; bottom Z=3.60, top Z=3.78.
+# Upper slab footprint: X=9..21, Y=5..17 (12 x 12 m).
+# Terrace slab footprint: X=8..22, Y=17..21 (14 x 4 m).
+# Do not overlay these detailed slabs with M03 or M04 blockout solids.
+
+o M09_Upper_Floor_Slab_12x12x0p18
+v 9.000000 5.000000 3.600000
+v 21.000000 5.000000 3.600000
+v 21.000000 17.000000 3.600000
+v 9.000000 17.000000 3.600000
+v 9.000000 5.000000 3.780000
+v 21.000000 5.000000 3.780000
+v 21.000000 17.000000 3.780000
+v 9.000000 17.000000 3.780000
+g Upper_Floor_Slab
+f 1 4 3 2
+f 5 6 7 8
+f 1 2 6 5
+f 2 3 7 6
+f 3 4 8 7
+f 4 1 5 8
+
+o M09_Rear_Terrace_Slab_14x4x0p18
+v 8.000000 17.000000 3.600000
+v 22.000000 17.000000 3.600000
+v 22.000000 21.000000 3.600000
+v 8.000000 21.000000 3.600000
+v 8.000000 17.000000 3.780000
+v 22.000000 17.000000 3.780000
+v 22.000000 21.000000 3.780000
+v 8.000000 21.000000 3.780000
+g Rear_Terrace_Slab
+f 9 12 11 10
+f 13 14 15 16
+f 9 10 14 13
+f 10 11 15 14
+f 11 12 16 15
+f 12 9 13 16
