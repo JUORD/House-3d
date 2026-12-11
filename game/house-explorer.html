@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>House 3D — Explorer</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
+#view{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#31495a,#101820 70%);z-index:5;text-align:center;padding:24px}
+.panel{background:#0b1722d9;border:1px solid #ffffff25;border-radius:18px;padding:18px 20px;backdrop-filter:blur(12px);max-width:440px;width:min(92vw,440px)}
+#bar{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+#bar>*{pointer-events:auto}.pill,.action{background:#0b1722d9;border:1px solid #ffffff2b;color:white;border-radius:12px;padding:10px 13px;font-size:13px;backdrop-filter:blur(10px)}
+#actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.action{cursor:pointer}
+#hint{position:fixed;top:68px;left:12px;background:#0b1722b8;border-radius:10px;padding:8px 11px;font-size:12px;color:#d8e5ed;max-width:230px}
+#controls{position:fixed;bottom:18px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+.pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,48px);gap:5px;pointer-events:auto}
+.ctrl{border:1px solid #ffffff40;background:#0b1722b8;color:white;border-radius:13px;font-size:20px;touch-action:none;user-select:none}
+.ctrl:active,.action:active{background:#3c657d}
+#look{align-self:end;font-size:11px;color:#e7eef3;background:#0b1722a8;padding:9px 12px;border-radius:12px;max-width:45vw}
+#status{font-size:12px;color:#b8c9d4;margin-top:9px;line-height:1.6}
+#progress{height:5px;background:#ffffff20;border-radius:8px;margin-top:14px;overflow:hidden}#fill{height:100%;width:0;background:#9bc9df;transition:width .2s}
+.hidden{display:none!important}
+@media(min-width:800px){.pad{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,52px)}}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="loading"><div class="panel"><div style="font-size:26px;font-weight:750">HOUSE 3D</div><div style="color:#c7d8e3;margin-top:6px">تحميل المنزل النهائي وتجهيز الجولة التفاعلية</div><div id="status">جارٍ تحميل المحرك...</div><div id="progress"><div id="fill"></div></div></div></div>
+<div id="bar"><div class="pill">HOUSE 3D · EXPLORER</div><div id="actions"><button class="action" id="tour">جولة سينمائية</button><button class="action" id="free">استكشاف حر</button><button class="action" id="light">ليل / نهار</button></div></div>
+<div id="hint">اسحب على الشاشة للنظر حولك، واستخدم أزرار الحركة للتجول.</div>
+<div id="controls"><div class="pad"><span></span><button class="ctrl" data-move="forward">▲</button><span></span><button class="ctrl" data-move="left">◀</button><button class="ctrl" data-move="back">▼</button><button class="ctrl" data-move="right">▶</button></div><div id="look">حرّك الكاميرا بالسحب · اضغط «جولة سينمائية» لمشاهدة المنزل تلقائياً</div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OBJLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/OBJLoader.js';
+import { MTLLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/MTLLoader.js';
+const ROOT='https://raw.githubusercontent.com/JUORD/House-3d/main/';
+const OBJ_URL=ROOT+'models/final/House-3D-Final.obj';
+const MTL_URL=ROOT+'materials/house-modern-v1.mtl';
+const view=document.querySelector('#view'), status=document.querySelector('#status'), fill=document.querySelector('#fill');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9db6c4);scene.fog=new THREE.Fog(0x9db6c4,55,105);
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.08,220);
+camera.position.set(15,1.7,3.6);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;view.appendChild(renderer.domElement);
+const hemi=new THREE.HemisphereLight(0xe6f2ff,0x6d725d,2.0);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffe2bd,2.1);sun.position.set(-22,35,18);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;scene.add(sun);
+const fillLight=new THREE.DirectionalLight(0xb8d7ff,.65);fillLight.position.set(20,16,-25);scene.add(fillLight);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(150,150),new THREE.MeshStandardMaterial({color:0x687665,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.14;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(30,30,0x81928b,0x81928b);grid.position.set(15,-.125,-15);grid.material.transparent=true;grid.material.opacity=.12;scene.add(grid);
+let house=null,night=false,mode='free',tourTime=0,yaw=0,pitch=0,drag=false,lastX=0,lastY=0;
+const keys={forward:false,back:false,left:false,right:false};const clock=new THREE.Clock();
+function say(t){status.textContent=t}
+function convertZUp(root){root.rotation.x=-Math.PI/2;root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{m.side=THREE.DoubleSide;if(m.color){m.roughness=Math.max(.35,m.roughness??.7);m.metalness=Math.min(.35,m.metalness??0)}if(m.transparent&&m.opacity<.5){m.depthWrite=false}})}}})}
+async function loadHouse(){
+ say('تحميل مكتبة الخامات...');fill.style.width='12%';
+ const mtlText=await (await fetch(MTL_URL)).text();
+ // PPM maps are not consistently supported by browsers; preserve authored material colors and use stable real-time materials.
+ const safeMtl=mtlText.split('\n').filter(line=>!/^\s*(map_Kd|bump|map_Ns)\s/.test(line)).join('\n');
+ const mtlloader=new MTLLoader();const materials=mtlloader.parse(safeMtl,ROOT+'materials/');materials.preload();
+ say('تحميل مجسم المنزل النهائي (OBJ)...');fill.style.width='28%';
+ const loader=new OBJLoader();loader.setMaterials(materials);
+ house=await new Promise((resolve,reject)=>loader.load(OBJ_URL,resolve,e=>{if(e.total)fill.style.width=(28+Math.round(e.loaded/e.total*62))+'%'},reject));
+ convertZUp(house);scene.add(house);
+ // Ground is already part of the OBJ. Keep a very subtle exterior fill plane beneath it.
+ const box=new THREE.Box3().setFromObject(house);const size=box.getSize(new THREE.Vector3());
+ say('اكتمل تحميل المجسم: '+Math.round(size.x)+' × '+Math.round(size.z)+' متر تقريباً.');fill.style.width='100%';
+ document.querySelector('#loading').classList.add('hidden');
+ camera.position.set(15,1.65,3.2);yaw=0;pitch=0;updateLook();
+}
+function updateLook(){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch}
+function startTour(){mode='tour';tourTime=0;document.querySelector('#hint').textContent='جولة تلقائية: الواجهة، المدخل، الجوانب، الحديقة والمسبح.'}
+function free(){mode='free';document.querySelector('#hint').textContent='استكشاف حر: اسحب للنظر واستخدم الأسهم للحركة.'}
+document.querySelector('#tour').onclick=startTour;document.querySelector('#free').onclick=free;
+document.querySelector('#light').onclick=()=>{night=!night;scene.background=new THREE.Color(night?0x081321:0x9db6c4);scene.fog.color.copy(scene.background);hemi.intensity=night?.42:2;sun.intensity=night?.12:2.1;fillLight.intensity=night?.22:.65;renderer.toneMappingExposure=night?1.35:1.12};
+document.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;const on=e=>{e.preventDefault();keys[k]=true};const off=e=>{e.preventDefault();keys[k]=false};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,off))});
+renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag||mode==='tour')return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=Math.max(-1.25,Math.min(1.25,pitch-dy*.0035));updateLook()});
+renderer.domElement.addEventListener('pointerup',()=>drag=false);renderer.domElement.addEventListener('pointercancel',()=>drag=false);
+addEventListener('keydown',e=>{const map={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};if(map[e.code])keys[map[e.code]]=true;if(e.code==='Escape')free()});
+addEventListener('keyup',e=>{const map={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};if(map[e.code])keys[map[e.code]]=false});
+function tour(t){
+ // Cinematic route stays outside and around the exact house/site, then presents the rear pool.
+ const points=[
+  {p:[15,8,10],look:[15,2,0],d:7},
+  {p:[5,5,4],look:[15,2,0],d:8},
+  {p:[24,4,-7],look:[15,2,-10],d:8},
+  {p:[27,5,-22],look:[16,2,-24],d:7},
+  {p:[15,6,-34],look:[15,1,-24],d:8},
+  {p:[5,4,-22],look:[15,2,-18],d:8},
+  {p:[15,10,4],look:[15,2,-12],d:9}
+ ];
+ const total=points.reduce((s,x)=>s+x.d,0);let q=t%total,idx=0;while(idx<points.length-1&&q>points[idx].d){q-=points[idx].d;idx++}
+ const a=points[idx],b=points[(idx+1)%points.length],u=q/a.d;const smooth=u*u*(3-2*u);
+ const lerp=(x,y)=>x+(y-x)*smooth;
+ camera.position.set(lerp(a.p[0],b.p[0]),lerp(a.p[1],b.p[1]),lerp(a.p[2],b.p[2]));
+ const tx=lerp(a.look[0],b.look[0]),ty=lerp(a.look[1],b.look[1]),tz=lerp(a.look[2],b.look[2]);camera.lookAt(tx,ty,tz);
+}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
+ if(mode==='tour'){tourTime+=dt;tour(tourTime)}else{
+  const speed=dt*4.2,forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+  if(keys.forward)camera.position.addScaledVector(forward,speed);if(keys.back)camera.position.addScaledVector(forward,-speed);if(keys.left)camera.position.addScaledVector(right,-speed);if(keys.right)camera.position.addScaledVector(right,speed);
+ }
+ renderer.render(scene,camera)}
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))});
+loadHouse().then(()=>{free();animate()}).catch(err=>{console.error(err);say('تعذر تحميل النموذج. افتح اللعبة مع اتصال إنترنت ثم أعد المحاولة.');document.querySelector('#fill').style.background='#d77';});
+</script>
+</body></html>
