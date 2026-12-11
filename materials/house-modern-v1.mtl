@@ -38,17 +38,17 @@ map_Ns ../textures/hd/wood-shininess-128.ppm
 
 newmtl DarkMetal
 Ka 0.06 0.07 0.08
-Kd 0.12 0.14 0.16
-Ks 0.72 0.72 0.72
-Ns 110
+Kd 0.075 0.085 0.095
+Ks 0.88 0.90 0.92
+Ns 180
 illum 2
 
 newmtl Glass
 Ka 0.12 0.20 0.23
-Kd 0.35 0.58 0.64
-Ks 0.85 0.90 0.95
-Ns 180
-d 0.38
+Kd 0.24 0.43 0.50
+Ks 0.92 0.96 1.00
+Ns 240
+d 0.24
 illum 4
 
 newmtl Grass
@@ -63,10 +63,10 @@ map_Ns ../textures/hd/grass-shininess-128.ppm
 
 newmtl Water
 Ka 0.02 0.12 0.18
-Kd 0.04 0.34 0.48
-Ks 0.80 0.90 0.95
-Ns 180
-d 0.72
+Kd 0.025 0.29 0.43
+Ks 0.94 0.98 1.00
+Ns 240
+d 0.82
 illum 4
 
 newmtl Fabric
@@ -133,16 +133,16 @@ map_Ns ../textures/hd/tile-shininess-128.ppm
 
 newmtl Steel
 Ka 0.18 0.19 0.20
-Kd 0.43 0.46 0.48
-Ks 0.78 0.78 0.78
-Ns 120
+Kd 0.38 0.42 0.45
+Ks 0.92 0.94 0.96
+Ns 190
 illum 2
 
 newmtl WarmMetal
 Ka 0.25 0.16 0.07
-Kd 0.68 0.42 0.16
-Ks 0.72 0.58 0.32
-Ns 100
+Kd 0.62 0.36 0.12
+Ks 0.90 0.72 0.42
+Ns 170
 illum 2
 
 newmtl Leather
@@ -178,4 +178,14 @@ Ka 0.30 0.22 0.05
 Kd 0.95 0.68 0.12
 Ks 0.18 0.14 0.05
 Ns 22
+illum 2
+
+# Dedicated light-emitting material; Ke is an extension supported by many renderers.
+newmtl EmissiveWarm
+Ka 0.55 0.42 0.22
+Kd 1.00 0.78 0.48
+Ks 0.12 0.10 0.06
+Ke 1.00 0.62 0.28
+Ns 35
+d 1.0
 illum 2
