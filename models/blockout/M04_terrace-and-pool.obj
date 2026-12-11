@@ -1,0 +1,42 @@
+# House-3d | M04 terrace and pool placeholders
+# Units: metres (1 OBJ unit = 1 m)
+# Site coordinates: X=0..30, Y=0..30; front at Y=0, rear at Y=30.
+# Building placement assumption for site coordination: ground floor X=8..22, Y=5..21.
+# Upper floor placement: X=9..21, Y=5..17.
+# Terrace is a simple roof-deck placeholder on the ground-floor roof.
+# Pool is a ground-level placeholder behind the house.
+# No water surface, coping, steps, privacy walls, or materials are modeled.
+
+o M04_Rear_Terrace_Placeholder_14x4
+v 8.000000 17.000000 3.600000
+v 22.000000 17.000000 3.600000
+v 22.000000 21.000000 3.600000
+v 8.000000 21.000000 3.600000
+v 8.000000 17.000000 3.750000
+v 22.000000 17.000000 3.750000
+v 22.000000 21.000000 3.750000
+v 8.000000 21.000000 3.750000
+g Rear_Terrace_Placeholder
+f 1 4 3 2
+f 5 6 7 8
+f 1 2 6 5
+f 2 3 7 6
+f 3 4 8 7
+f 4 1 5 8
+
+o M04_Rear_Pool_Placeholder_10x4
+v 10.000000 23.000000 0.000000
+v 20.000000 23.000000 0.000000
+v 20.000000 27.000000 0.000000
+v 10.000000 27.000000 0.000000
+v 10.000000 23.000000 0.500000
+v 20.000000 23.000000 0.500000
+v 20.000000 27.000000 0.500000
+v 10.000000 27.000000 0.500000
+g Rear_Pool_Placeholder
+f 9 12 11 10
+f 13 14 15 16
+f 9 10 14 13
+f 10 11 15 14
+f 11 12 16 15
+f 12 9 13 16
