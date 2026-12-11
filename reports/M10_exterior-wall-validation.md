@@ -16,8 +16,8 @@ Status: **Created; dimensions and OBJ indices validated.**
 - Left wall: X=8..8.2, Y=5.2..20.8.
 - Right wall: X=21.8..22, Y=5.2..20.8.
 - Wall height: 3.42 m.
-- Net perimeter length before openings: 60.0 m.
-- Approximate solid volume: 41.04 m³.
+- Net solid wall-run length before openings: 59.2 m.
+- Approximate solid volume: 40.4928 m³.
 
 ## Upper-floor perimeter
 - Outer bounds: X=9..21, Y=5..17.
@@ -26,8 +26,8 @@ Status: **Created; dimensions and OBJ indices validated.**
 - Left wall: X=9..9.2, Y=5.2..16.8.
 - Right wall: X=20.8..21, Y=5.2..16.8.
 - Wall height: 3.12 m.
-- Net perimeter length before openings: 48.0 m.
-- Approximate solid volume: 29.952 m³.
+- Net solid wall-run length before openings: 47.2 m.
+- Approximate solid volume: 29.4528 m³.
 
 ## OBJ structure and checks
 - Eight independent wall prisms.
