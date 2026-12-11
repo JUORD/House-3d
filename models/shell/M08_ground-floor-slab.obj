@@ -1,0 +1,23 @@
+# House-3d | M08 ground-floor slab
+# Units: metres. Site-global coordinates.
+# Footprint: X=8..22 (14 m), Y=5..21 (16 m).
+# Provisional slab thickness: 0.18 m; bottom Z=0.00, top Z=0.18.
+# This is a separate detailed-stage component and must NOT be overlaid on the solid M02 massing block.
+# M02 remains a full-volume placeholder for massing review only.
+
+o M08_Ground_Floor_Slab_14x16x0p18
+v 8.000000 5.000000 0.000000
+v 22.000000 5.000000 0.000000
+v 22.000000 21.000000 0.000000
+v 8.000000 21.000000 0.000000
+v 8.000000 5.000000 0.180000
+v 22.000000 5.000000 0.180000
+v 22.000000 21.000000 0.180000
+v 8.000000 21.000000 0.180000
+g Ground_Floor_Slab
+f 1 4 3 2
+f 5 6 7 8
+f 1 2 6 5
+f 2 3 7 6
+f 3 4 8 7
+f 4 1 5 8
