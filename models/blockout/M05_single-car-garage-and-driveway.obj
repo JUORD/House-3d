@@ -1,0 +1,40 @@
+# House-3d | M05 single-car garage and access placeholders
+# Units: metres. Global site coordinates: X=0..30, Y=0..30, Z vertical.
+# Front/street is Y=0. House ground-floor footprint: X=8..22, Y=5..21.
+# Garage zone is internal to the ground-floor footprint at the front-left.
+# Solid zone block is a temporary volume marker, not a finished room wall.
+# Driveway is a simple ground-level slab placeholder.
+
+o M05_Single_Car_Garage_Zone_3p5x6
+v 8.500000 5.000000 0.000000
+v 12.000000 5.000000 0.000000
+v 12.000000 11.000000 0.000000
+v 8.500000 11.000000 0.000000
+v 8.500000 5.000000 3.000000
+v 12.000000 5.000000 3.000000
+v 12.000000 11.000000 3.000000
+v 8.500000 11.000000 3.000000
+g Garage_Zone
+f 1 4 3 2
+f 5 6 7 8
+f 1 2 6 5
+f 2 3 7 6
+f 3 4 8 7
+f 4 1 5 8
+
+o M05_Driveway_Access_3p5x5
+v 8.500000 0.000000 0.000000
+v 12.000000 0.000000 0.000000
+v 12.000000 5.000000 0.000000
+v 8.500000 5.000000 0.000000
+v 8.500000 0.000000 0.120000
+v 12.000000 0.000000 0.120000
+v 12.000000 5.000000 0.120000
+v 8.500000 5.000000 0.120000
+g Driveway_Access
+f 9 12 11 10
+f 13 14 15 16
+f 9 10 14 13
+f 10 11 15 14
+f 11 12 16 15
+f 12 9 13 16
