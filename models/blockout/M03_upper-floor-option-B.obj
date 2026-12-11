@@ -1,0 +1,22 @@
+# House-3d | M03 upper-floor massing block | Option B
+# Units: metres (1 OBJ unit = 1 m)
+# Global site/building coordinates: X=width, Y=depth (front at 0), Z=height
+# Upper floor footprint: X=1..13, Y=0..12; set back 4 m from rear edge Y=16.
+# Provisional vertical placement: base Z=3.6 m, top Z=6.9 m (3.3 m block height).
+# No openings, rooms, facade, furniture, or materials.
+o M03_Upper_Floor_Option_B_12x12x3_3m
+v 1.000000 0.000000 3.600000
+v 13.000000 0.000000 3.600000
+v 13.000000 12.000000 3.600000
+v 1.000000 12.000000 3.600000
+v 1.000000 0.000000 6.900000
+v 13.000000 0.000000 6.900000
+v 13.000000 12.000000 6.900000
+v 1.000000 12.000000 6.900000
+g Upper_Floor_Massing_Option_B
+f 1 4 3 2
+f 5 6 7 8
+f 1 2 6 5
+f 2 3 7 6
+f 3 4 8 7
+f 4 1 5 8
