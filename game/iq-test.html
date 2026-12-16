@@ -67,104 +67,43 @@ function shapeSvg(spec){
 const spec=(shape,n=1,rot=0,fill=false)=>({shape,n,rot,fill});
 const Q=[];
 function addMatrix(title,prompt,grid,correct,choices,explain){Q.push({type:"visual",section:"الاستدلال الاستقرائي",title,prompt,grid,choices,answer:choices.indexOf(correct),explain})}
-function addSequenceSet(){
- const families=[
-  {name:"تزايد العدد",shape:"dots",vals:[1,2,3,2,3,4,3,4,5],rule:"يزداد عدد العناصر بمقدار عنصر واحد في كل انتقال."},
-  {name:"تناقص العدد",shape:"bars",vals:[6,5,4,5,4,3,4,3,2],rule:"ينقص عدد الخطوط بمقدار خط واحد في كل انتقال."},
-  {name:"الدوران المنتظم",shape:"triangle",vals:[0,45,90,45,90,135,90,135,180],rule:"يدور الشكل 45 درجة باتجاه عقارب الساعة في كل خطوة."},
-  {name:"تغير التعبئة",shape:"square",vals:[0,1,0,1,0,1,0,1,0],rule:"تتبادل الخانات بين الشكل المجوف والممتلئ."},
-  {name:"تغير الشكل",shapes:["circle","square","triangle","square","triangle","diamond","triangle","diamond","pentagon"],rule:"تتكرر دورة الأشكال الأربعة بالترتيب نفسه."},
-  {name:"تزايد الأضلاع",shapes:["triangle","square","pentagon","square","pentagon","hexagon","pentagon","hexagon","heptagon"],rule:"يزداد عدد أضلاع المضلع ضلعاً واحداً في كل انتقال."}
- ];
- families.forEach((f,k)=>{
-  const cells=[];
-  for(let r=0;r<3;r++)for(let c=0;c<3;c++){let j=r*3+c;if(j===8){cells.push(null);continue}let ix=j;
-   if(f.vals)cells.push(spec(f.shape,f.name==="الدوران المنتظم"?1:(f.name==="تغير التعبئة"?1:f.vals[ix]),f.name==="الدوران المنتظم"?f.vals[ix]:0,f.name==="تغير التعبئة"?!!f.vals[ix]:false));
-   else cells.push(spec(f.shapes[ix]));
-  }
-  let ans;
-  if(f.vals){let v=f.vals[8];ans=spec(f.shape,f.name==="الدوران المنتظم"?1:(f.name==="تغير التعبئة"?1:v),f.name==="الدوران المنتظم"?v:0,f.name==="تغير التعبئة"?!!v:false)}
-  else ans=spec(f.shapes[8]);
-  let wrong=[spec(f.shape,1,0,false),spec(f.shape,2,90,true),spec("diamond",1,180,false)];
-  if(f.name==="تزايد العدد")wrong=[spec("dots",2),spec("dots",4),spec("dots",6)];
-  if(f.name==="تناقص العدد")wrong=[spec("bars",1),spec("bars",3),spec("bars",4)];
-  if(f.name==="الدوران المنتظم")wrong=[spec("triangle",1,90),spec("triangle",1,135),spec("triangle",1,225)];
-  if(f.name==="تغير التعبئة")wrong=[spec("square",1,0,true),spec("diamond"),spec("circle")];
-  if(f.name==="تغير الشكل")wrong=[spec("hexagon"),spec("square"),spec("circle")];
-  if(f.name==="تزايد الأضلاع")wrong=[spec("octagon"),spec("hexagon"),spec("triangle")];
-  addMatrix(f.name,"اختر العنصر الذي يكمل المصفوفة. ابحث عن القاعدة التي تنطبق على الصفوف والأعمدة.",cells,ans,[ans,...wrong],f.rule);
- });
-}
-addSequenceSet();
-const matrixRules=[
- {name:"قاعدة الصفوف والأعمدة",shapes:[["circle","square","triangle"],["square","triangle","diamond"],["triangle","diamond","pentagon"]],rule:"يتقدم نوع الشكل خطوة واحدة عبر الأعمدة والصفوف."},
- {name:"الجمع البصري",counts:[[1,2,3],[2,3,4],[3,4,5]],rule:"عدد العلامات في كل خانة يساوي رقم الصف مضافاً إليه رقم العمود."},
- {name:"تبدل الاتجاه",rots:[[0,45,90],[90,135,180],[180,225,270]],rule:"يزداد اتجاه الدوران 45 درجة عند الانتقال أفقياً أو رأسياً."},
- {name:"تبادل التعبئة",fills:[[0,1,0],[1,0,1],[0,1,0]],rule:"تتبادل التعبئة والمظهر المجوف في نمط رقعة الشطرنج."},
- {name:"تركيب الأشكال",shapes:[["triangle","square","pentagon"],["square","pentagon","hexagon"],["pentagon","hexagon","heptagon"]],rule:"كل انتقال أفقي أو رأسي يزيد عدد الأضلاع واحداً."},
- {name:"عدد الخطوط",counts:[[1,3,5],[2,4,6],[3,5,7]],rule:"يزيد العدد بمقدار اثنين أفقياً، وبمقدار واحد رأسياً."},
- {name:"موضع النقاط",rots:[[0,90,180],[90,180,270],[180,270,0]],rule:"يتغير موضع المجموعة بربع دورة في كل انتقال."},
- {name:"تكرار الدورة",shapes:[["circle","triangle","square"],["triangle","square","circle"],["square","circle","triangle"]],rule:"كل صف يزيح ترتيب الأشكال خانة واحدة إلى اليسار."}
+// بنك بصري جديد: 30 بنداً من قواعد مختلفة، وليس نسخاً لنمط واحد.
+const V=[
+["تتابع الأضلاع","ما المضلع التالي؟",[spec("triangle"),spec("pentagon"),spec("heptagon"),spec("nonagon")],spec("nonagon"),[spec("octagon"),spec("nonagon"),spec("hexagon"),spec("decagon")],"يزداد عدد الأضلاع بمقدار ضلعين: 3، 5، 7، 9."],
+["تضاعف النقاط","ما العدد التالي؟",[spec("dots",1),spec("dots",2),spec("dots",4),spec("dots",8)],spec("dots",16),[spec("dots",12),spec("dots",14),spec("dots",16),spec("dots",10)],"يتضاعف عدد النقاط في كل خطوة."],
+["دوران ربع دورة","إلى أين يتجه السهم بعد ذلك؟",[spec("arrow",1,0),spec("arrow",1,90),spec("arrow",1,180),spec("arrow",1,270)],spec("arrow",1,0),[spec("arrow",1,90),spec("arrow",1,180),spec("arrow",1,270),spec("arrow",1,0)],"يدور السهم 90 درجة في كل مرة ويعود إلى اتجاهه الأول."],
+["تناوب التعبئة","أي شكل يأتي تالياً؟",[spec("circle",1,0,false),spec("circle",1,0,true),spec("square",1,0,false),spec("square",1,0,true)],spec("triangle",1,0,false),[spec("triangle",1,0,false),spec("triangle",1,0,true),spec("circle",1,0,true),spec("square",1,0,false)],"كل شكل يظهر مجوفاً ثم ممتلئاً، ثم ينتقل التسلسل إلى الشكل التالي."],
+["زيادة ثم نقصان","ما العدد التالي في السلسلة؟",[spec("bars",2),spec("bars",4),spec("bars",3),spec("bars",5)],spec("bars",4),[spec("bars",2),spec("bars",3),spec("bars",4),spec("bars",6)],"النمط يتناوب بين زيادة اثنين ثم نقصان واحد: 2، 4، 3، 5، 4."],
+["تتابع فيبوناتشي البصري","كم نقطة يجب أن تظهر؟",[spec("dots",1),spec("dots",1),spec("dots",2),spec("dots",3)],spec("dots",5),[spec("dots",4),spec("dots",5),spec("dots",6),spec("dots",7)],"كل عدد يساوي مجموع العددين السابقين: 1، 1، 2، 3، 5."],
+["تغير اتجاه المثلث","اختر الاتجاه التالي.",[spec("triangle",1,0),spec("triangle",1,30),spec("triangle",1,60),spec("triangle",1,90)],spec("triangle",1,120),[spec("triangle",1,100),spec("triangle",1,120),spec("triangle",1,150),spec("triangle",1,180)],"يزداد الدوران 30 درجة في كل خطوة."],
+["إطار داخل إطار","كم إطاراً في الخطوة التالية؟",[spec("square",1),spec("square",2),spec("square",3),spec("square",4)],spec("square",5),[spec("square",3),spec("square",4),spec("square",5),spec("square",6)],"يضاف إطار مربع واحد في كل خطوة."],
+["تتابع الأقواس","اختر الشكل التالي.",[spec("arcs",1),spec("arcs",2),spec("arcs",3),spec("arcs",4)],spec("arcs",5),[spec("arcs",2),spec("arcs",3),spec("arcs",5),spec("arcs",6)],"يزداد عدد الأقواس واحداً في كل مرة."],
+["تتابع الأشكال الدورية","ما الشكل التالي؟",[spec("circle"),spec("diamond"),spec("triangle"),spec("circle")],spec("diamond"),[spec("circle"),spec("diamond"),spec("triangle"),spec("square")],"تتكرر دورة من ثلاثة أشكال: دائرة، معين، مثلث."],
+["تبديل الشكل والعدد","ما العنصر التالي؟",[spec("dots",1),spec("bars",2),spec("dots",3),spec("bars",4)],spec("dots",5),[spec("bars",5),spec("dots",5),spec("dots",4),spec("circle",5)],"يتناوب نوع الرمز، بينما يزيد العدد واحداً."],
+["تناقص فردي","كم نقطة تبقى؟",[spec("dots",9),spec("dots",7),spec("dots",5),spec("dots",3)],spec("dots",1),[spec("dots",1),spec("dots",2),spec("dots",4),spec("dots",6)],"يتناقص عدد النقاط الفردي بمقدار اثنين في كل خطوة."],
+["تدرج المضلعات","اختر المضلع التالي.",[spec("pentagon"),spec("hexagon"),spec("heptagon"),spec("octagon")],spec("nonagon"),[spec("heptagon"),spec("octagon"),spec("nonagon"),spec("decagon")],"يزداد عدد الأضلاع واحداً في كل مرحلة."],
+["مجموعتان متداخلتان","ما عدد النقاط التالي؟",[spec("dots",2),spec("dots",5),spec("dots",3),spec("dots",6)],spec("dots",4),[spec("dots",4),spec("dots",7),spec("dots",5),spec("dots",8)],"اقرأ المواضع الفردية وحدها: 2، 3، 4؛ والزوجية: 5، 6، ثم 7."],
+["انعكاس الاتجاه","ما اتجاه السهم التالي؟",[spec("arrow",1,0),spec("arrow",1,180),spec("arrow",1,0),spec("arrow",1,180)],spec("arrow",1,0),[spec("arrow",1,90),spec("arrow",1,180),spec("arrow",1,270),spec("arrow",1,0)],"يتناوب السهم بين اتجاهين متعاكسين."],
+["تزايد معكوس","ما العدد التالي؟",[spec("dots",9),spec("dots",7),spec("dots",5),spec("dots",3)],spec("dots",1),[spec("dots",1),spec("dots",2),spec("dots",4),spec("dots",6)],"ينقص عدد النقاط بمقدار اثنين في كل خطوة."],
+["تضاعف ثم إضافة","كم نقطة في العنصر التالي؟",[spec("dots",1),spec("dots",3),spec("dots",7),spec("dots",15)],spec("dots",31),[spec("dots",23),spec("dots",30),spec("dots",31),spec("dots",32)],"كل عدد يساوي ضعف السابق زائد واحد."],
+["دورة من أربعة اتجاهات","اختر اتجاه السهم التالي.",[spec("arrow",1,0),spec("arrow",1,90),spec("arrow",1,180),spec("arrow",1,270)],spec("arrow",1,0),[spec("arrow",1,45),spec("arrow",1,135),spec("arrow",1,225),spec("arrow",1,0)],"بعد دورة كاملة يعود السهم إلى وضع البداية."],
+["تغير نوع الخطوط","ما الرمز التالي؟",[spec("bars",1),spec("dots",2),spec("bars",3),spec("dots",4)],spec("bars",5),[spec("dots",5),spec("bars",5),spec("bars",4),spec("circle",5)],"يتناوب نوع الرمز بين خطوط ونقاط ويزيد العدد واحداً."],
+["أعداد مربعة","ما العدد التالي من النقاط؟",[spec("dots",1),spec("dots",4),spec("dots",9),spec("dots",16)],spec("dots",25),[spec("dots",20),spec("dots",24),spec("dots",25),spec("dots",36)],"الأعداد مربعات كاملة: 1، 4، 9، 16، 25."],
+["تغير مزدوج","ما الشكل التالي؟",[spec("triangle",1,0,false),spec("square",1,90,true),spec("pentagon",1,180,false),spec("hexagon",1,270,true)],spec("heptagon",1,0,false),[spec("hexagon",1,0,false),spec("heptagon",1,0,false),spec("octagon",1,90,true),spec("pentagon",1,180,true)],"عدد الأضلاع يزيد واحداً، والدوران يزيد 90 درجة، والتعبئة تتناوب."],
+["إزاحة متبادلة","أين يتجه السهم في الخطوة التالية؟",[spec("arrow",1,0),spec("arrow",1,45),spec("arrow",1,0),spec("arrow",1,90)],spec("arrow",1,0),[spec("arrow",1,0),spec("arrow",1,135),spec("arrow",1,180),spec("arrow",1,270)],"اقرأ المواضع الفردية: 0 ثم 0؛ والزوجية: 45 ثم 90، أي تزداد 45."],
+["مضاعفات ثلاثة","كم نقطة تظهر تالياً؟",[spec("dots",3),spec("dots",6),spec("dots",9),spec("dots",12)],spec("dots",15),[spec("dots",14),spec("dots",15),spec("dots",16),spec("dots",18)],"يزداد عدد النقاط بثلاثة في كل انتقال."],
+["تناوب مضلعين","ما الشكل التالي؟",[spec("triangle"),spec("hexagon"),spec("square"),spec("heptagon")],spec("pentagon"),[spec("pentagon"),spec("octagon"),spec("triangle"),spec("hexagon")],"المواضع الفردية: مثلث، مربع، خماسي؛ والزوجية: سداسي، سباعي."],
+["تراكم الأقواس","كم قوساً في العنصر التالي؟",[spec("arcs",1),spec("arcs",3),spec("arcs",5),spec("arcs",7)],spec("arcs",9),[spec("arcs",8),spec("arcs",9),spec("arcs",10),spec("arcs",11)],"يزداد العدد بمقدار اثنين."],
+["تغير الشكل مع التعبئة","اختر العنصر التالي.",[spec("circle",1,0,false),spec("square",1,0,true),spec("triangle",1,0,false),spec("diamond",1,0,true)],spec("pentagon",1,0,false),[spec("pentagon",1,0,false),spec("pentagon",1,0,true),spec("hexagon",1,0,false),spec("circle",1,0,true)],"يتقدم عدد الأضلاع، وتتناوب التعبئة والمظهر المجوف."],
+["تتابع تنازلي مضاعف","كم نقطة تبقى؟",[spec("dots",32),spec("dots",16),spec("dots",8),spec("dots",4)],spec("dots",2),[spec("dots",1),spec("dots",2),spec("dots",3),spec("dots",8)],"ينقسم العدد على اثنين في كل خطوة."],
+["تغير الزاوية","اختر اتجاه المثلث التالي.",[spec("triangle",1,15),spec("triangle",1,60),spec("triangle",1,105),spec("triangle",1,150)],spec("triangle",1,195),[spec("triangle",1,180),spec("triangle",1,195),spec("triangle",1,210),spec("triangle",1,225)],"يزداد الدوران 45 درجة في كل خطوة."],
+["نمط الزيادة المتغيرة","كم نقطة في الشكل التالي؟",[spec("dots",1),spec("dots",2),spec("dots",4),spec("dots",7)],spec("dots",11),[spec("dots",9),spec("dots",10),spec("dots",11),spec("dots",12)],"الفروق هي 1 ثم 2 ثم 3؛ لذلك الفرق التالي 4."],
+["تكرار مركب","ما العنصر التالي؟",[spec("circle",1,0,false),spec("square",2,0,true),spec("circle",3,0,false),spec("square",4,0,true)],spec("circle",5,0,false),[spec("square",5,0,true),spec("circle",5,0,false),spec("circle",4,0,true),spec("triangle",5,0,false)],"يتناوب الشكل بين دائرة ومربع، ويزيد العدد واحداً، والتعبئة تتناوب."]
 ];
-matrixRules.forEach((r,ri)=>{
- let grid=[];
- for(let y=0;y<3;y++)for(let x=0;x<3;x++){
-  if(y===2&&x===2){grid.push(null);continue}
-  if(r.shapes)grid.push(spec(r.shapes[y][x]));
-  else if(r.counts)grid.push(spec(ri===5?"bars":"dots",r.counts[y][x]));
-  else if(r.rots)grid.push(spec(ri===6?"dots":"triangle",ri===6?3:1,r.rots[y][x]));
-  else grid.push(spec("square",1,0,!!r.fills[y][x]));
- }
- let ans=r.shapes?spec(r.shapes[2][2]):r.counts?spec(ri===5?"bars":"dots",r.counts[2][2]):r.rots?spec(ri===6?"dots":"triangle",ri===6?3:1,r.rots[2][2]):spec("square",1,0,!!r.fills[2][2]);
- let wrong=[spec("circle",2),spec("diamond",1,90),spec("square",3,true)];
- if(r.counts)wrong=[spec(ri===5?"bars":"dots",4),spec(ri===5?"bars":"dots",6),spec(ri===5?"bars":"dots",8)];
- if(r.rots)wrong=[spec("triangle",1,90),spec("triangle",1,180),spec("triangle",1,225)];
- if(r.fills)wrong=[spec("square",1,0,true),spec("diamond"),spec("circle")];
- if(r.shapes)wrong=ri===7?[spec("circle"),spec("diamond"),spec("square")]:[spec("circle"),spec("triangle"),spec("square")];
- addMatrix(r.name,"حدد الشكل أو التركيب الذي يجب أن يظهر في الخانة الفارغة.",grid,ans,[ans,...wrong],r.rule);
+V.forEach((v,i)=>{
+ const seq=v[2], ans=v[3], choices=v[4];
+ Q.push({type:"sequence",section:"الاستدلال الاستقرائي",title:v[0],prompt:"حلّل التسلسل البصري وحدد العنصر الذي يليه.",sequence:seq,choices,answer:choices.findIndex(x=>JSON.stringify(x)===JSON.stringify(ans)),explain:v[5]});
 });
-const extraMatrixSets=[
- {name:"مصفوفة عددية بصرية A",shape:"dots",values:[2,3,4,3,4,5,4,5],answer:6,wrong:[3,5,7],rule:"يزداد عدد النقاط واحداً عند الانتقال يميناً أو إلى الأسفل."},
- {name:"مصفوفة عددية بصرية B",shape:"bars",values:[7,6,5,6,5,4,5,4],answer:3,wrong:[2,4,6],rule:"ينقص عدد الخطوط واحداً في كل انتقال أفقي أو رأسي."},
- {name:"مصفوفة عددية بصرية C",shape:"dots",values:[1,3,5,3,5,7,5,7],answer:9,wrong:[6,8,10],rule:"يزداد العدد بمقدار اثنين أفقياً وعمودياً."},
- {name:"مصفوفة الإطارات المتداخلة",shape:"square",values:[1,2,3,2,3,4,3,4],answer:5,wrong:[2,3,6],rule:"يزداد عدد الإطارات المتداخلة واحداً في كل انتقال."},
- {name:"مصفوفة الدوران A",shape:"triangle",rotations:[0,30,60,30,60,90,60,90],answer:120,wrong:[90,150,180],rule:"يتقدم اتجاه المثلث 30 درجة أفقياً وعمودياً."},
- {name:"مصفوفة الدوران B",shape:"arrow",rotations:[0,90,180,90,180,270,180,270],answer:0,wrong:[90,180,270],rule:"يتغير اتجاه السهم بربع دورة في كل خطوة؛ بعد 270 درجة يعود إلى الصفر."},
- {name:"مصفوفة التعبئة",shape:"circle",fills:[0,1,0,1,0,1,0,1],answer:0,wrong:[1,2,3],rule:"تتناوب الدائرة بين المظهر المجوف والممتلئ في نمط رقعة."},
- {name:"مصفوفة الأشكال المتتابعة",shapes:["circle","square","triangle","square","triangle","diamond","triangle","diamond"],answer:"pentagon",wrong:["hexagon","circle","square"],rule:"كل صف يبدأ بالشكل السابق التالي في دورة الأشكال، ثم يتقدم خطوة."},
- {name:"مصفوفة الخطوط المتراكمة",shape:"bars",values:[1,2,3,2,3,4,3,4],answer:5,wrong:[1,3,6],rule:"يزداد عدد الخطوط واحداً عند كل انتقال في الصف والعمود."},
- {name:"مصفوفة الأقواس",shape:"arcs",values:[1,2,3,2,3,4,3,4],answer:5,wrong:[2,3,6],rule:"يضاف قوس واحد في كل انتقال أفقي أو رأسي."}
-];
-extraMatrixSets.forEach(r=>{
- const grid=r.shapes||r.values||r.rotations||r.fills;
- const cells=grid.map((v,i)=>{
-  if(r.shapes)return spec(v);
-  if(r.rotations)return spec(r.shape,1,v);
-  if(r.fills)return spec(r.shape,1,0,!!v);
-  return spec(r.shape,v);
- });
- cells.push(null);
- let answer;
- if(r.shapes)answer=spec(r.answer);
- else if(r.rotations)answer=spec(r.shape,1,r.answer);
- else if(r.fills)answer=spec(r.shape,1,0,!!r.answer);
- else answer=spec(r.shape,r.answer);
- let wrong;
- if(r.shapes)wrong=r.wrong.map(v=>spec(v));
- else if(r.rotations)wrong=r.wrong.map(v=>spec(r.shape,1,v));
- else if(r.fills)wrong=[spec(r.shape,1,0,true),spec("diamond"),spec("square")];
- else wrong=r.wrong.map(v=>spec(r.shape,v));
- addMatrix(r.name,"حدد الشكل الذي يكمل المصفوفة وفق القاعدة المتكررة.",cells,answer,[answer,...wrong],r.rule);
-});
-const transformSets=[
- {name:"تحول الشكل",seq:[spec("triangle"),spec("square"),spec("pentagon"),spec("hexagon")],answer:spec("heptagon"),choices:[spec("heptagon"),spec("octagon"),spec("triangle"),spec("circle")],ex:"يتحول الشكل إلى مضلع يملك ضلعاً إضافياً في كل خطوة."},
- {name:"الدوران",seq:[spec("arrow",1,0),spec("arrow",1,90),spec("arrow",1,180),spec("arrow",1,270)],answer:spec("arrow",1,0),choices:[spec("arrow",1,0),spec("arrow",1,45),spec("arrow",1,90),spec("arrow",1,180)],ex:"دوران بمقدار 90 درجة في كل مرة؛ بعد 270 تعود إلى 360/صفر."},
- {name:"تراكم العناصر",seq:[spec("dots",1),spec("dots",2),spec("dots",3),spec("dots",4)],answer:spec("dots",5),choices:[spec("dots",2),spec("dots",4),spec("dots",5),spec("dots",6)],ex:"يضاف عنصر واحد في كل مرحلة."},
- {name:"تغير عدد الإطارات",seq:[spec("square",1),spec("square",2),spec("square",3),spec("square",4)],answer:spec("square",5),choices:[spec("square",3),spec("square",4),spec("square",5),spec("square",6)],ex:"يضاف إطار مربع متداخل واحد في كل خطوة."},
- {name:"تغير الأقواس",seq:[spec("arcs",1),spec("arcs",2),spec("arcs",3),spec("arcs",4)],answer:spec("arcs",5),choices:[spec("arcs",2),spec("arcs",3),spec("arcs",5),spec("arcs",6)],ex:"يزداد عدد الأقواس بمقدار قوس واحد."},
- {name:"انعكاس التعبئة",seq:[spec("circle",1,0,false),spec("circle",1,0,true),spec("square",1,0,false),spec("square",1,0,true)],answer:spec("triangle",1,0,false),choices:[spec("triangle",1,0,false),spec("triangle",1,0,true),spec("diamond",1,0,false),spec("circle",1,0,true)],ex:"تظهر كل هيئة أولاً مجوفة ثم ممتلئة، وبعد المربع يأتي المثلث المجوف."}
-];
-transformSets.forEach((x,i)=>Q.push({type:"sequence",section:"الاستدلال الاستقرائي",title:x.name,prompt:"انظر إلى تسلسل الأشكال من اليمين إلى اليسار. أي شكل يمثل الخطوة التالية؟",sequence:x.seq,choices:x.choices,answer:x.choices.findIndex(v=>JSON.stringify(v)===JSON.stringify(x.answer)),explain:x.ex}));
 const NUM=[
  ["بلغ إنتاج مصنع 1,250 وحدة في الربع الأول و1,475 في الربع الثاني. ما نسبة الزيادة تقريباً؟",["12%","15%","18%","22%"],2,"الزيادة 225 وحدة. 225 ÷ 1250 = 18%."],
  ["ارتفع سعر جهاز من 800 إلى 920 ديناراً. ما نسبة الارتفاع؟",["10%","12%","15%","20%"],2,"الزيادة 120؛ وبقسمتها على السعر الأصلي 800 نحصل على 15%."],
