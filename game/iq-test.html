@@ -1,135 +1,70 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>اختبار الذكاء المنطقي</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1020"><title>اختبار القدرات والاستدلال</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#131f32;--panel2:#1a2940;--text:#eef4ff;--muted:#a8b6cc;--accent:#70a7ff;--good:#45d49a;--bad:#ff7272}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b2b47 0,#0b1220 55%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);min-height:100vh;padding:16px}
-.wrap{width:min(760px,100%);margin:28px auto}.brand{color:var(--accent);font-weight:800;letter-spacing:.4px;font-size:13px}
-h1{font-size:clamp(27px,6vw,40px);margin:10px 0}p{color:var(--muted);line-height:1.85}
-.card{background:rgba(19,31,50,.97);border:1px solid #2a3b56;border-radius:20px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 55px #0005}
-button{border:0;border-radius:12px;padding:13px 19px;font:inherit;font-weight:750;cursor:pointer;background:var(--accent);color:#071326}
-button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#263750;color:var(--text)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.pill{background:#20334e;color:#c8dcff;padding:7px 11px;border-radius:999px;font-size:13px}
-.progress{height:8px;background:#263750;border-radius:20px;overflow:hidden;margin:18px 0 24px}.bar{height:100%;width:0;background:var(--accent);transition:width .25s}
-.question{font-size:clamp(19px,4vw,24px);font-weight:750;line-height:1.7;margin:12px 0 20px}
-.options{display:grid;gap:10px}.option{display:flex;align-items:center;gap:12px;text-align:right;width:100%;background:var(--panel2);color:var(--text);border:1px solid #344965;padding:13px;border-radius:13px;font-weight:600}
-.option.selected{border-color:var(--accent);background:#203a5c}.letter{display:grid;place-items:center;min-width:30px;height:30px;border-radius:9px;background:#304766;color:#dceaff}
-.note{font-size:13px;color:var(--muted)}.hidden{display:none!important}.result{text-align:center}.score{font-size:62px;font-weight:850;color:var(--accent);margin:10px}
-.review{text-align:right;margin-top:24px}.review-item{border-top:1px solid #2b3c55;padding:13px 0;line-height:1.8}.correct{color:var(--good)}.wrong{color:var(--bad)}
-.timer{font-variant-numeric:tabular-nums}
-@media(max-width:480px){body{padding:10px}.wrap{margin:12px auto}.row{align-items:stretch}.row button{flex:1}}
-</style>
-</head>
-<body>
-<main class="wrap">
-  <div class="brand">MINDLAB · اختبار التفكير</div>
-  <section id="intro" class="card">
-    <h1>اختبار الذكاء المنطقي</h1>
-    <p>اختبر قدرتك على اكتشاف الأنماط، والاستنتاج، والحساب الذهني، والتفكير المكاني. يتكوّن الاختبار من 15 سؤالاً، ولكل سؤال إجابة واحدة صحيحة.</p>
-    <div class="row" style="margin:22px 0">
-      <span class="pill">15 سؤالاً</span><span class="pill">مستويات متنوعة</span><span class="pill">يعمل دون إنترنت</span>
-    </div>
-    <p class="note">تنبيه: هذا اختبار تدريبي ترفيهي وليس اختبار IQ معتمداً، ولا يمكن تحويل نتيجته إلى درجة ذكاء رسمية.</p>
-    <button id="start">ابدأ الاختبار</button>
-  </section>
-  <section id="quiz" class="card hidden">
-    <div class="row"><span class="pill" id="counter">السؤال 1 من 15</span><span class="pill timer" id="timer">00:00</span></div>
-    <div class="progress"><div class="bar" id="bar"></div></div>
-    <div class="note" id="category"></div>
-    <div class="question" id="question"></div>
-    <div class="options" id="options"></div>
-    <div class="row" style="margin-top:22px"><button class="secondary" id="back">السابق</button><button id="next" disabled>التالي</button></div>
-  </section>
-  <section id="result" class="card result hidden">
-    <div class="brand">اكتمل الاختبار</div><h2>نتيجتك</h2>
-    <div class="score" id="score">0 / 15</div><h3 id="level"></h3><p id="summary"></p>
-    <div class="row" style="justify-content:center;margin-top:22px"><button id="retry">إعادة الاختبار</button><button class="secondary" id="showReview">مراجعة الإجابات</button></div>
-    <div id="review" class="review hidden"></div>
-  </section>
+:root{color-scheme:dark;--bg:#0a1020;--panel:#121d30;--panel2:#1a2940;--line:#30445f;--ink:#eef4ff;--muted:#9eafc8;--blue:#78aaff;--green:#43d6a0;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:radial-gradient(ellipse at top,#1c3151 0,#0a1020 58%);color:var(--ink);font-family:system-ui,sans-serif;min-height:100vh}main{width:min(850px,100%);margin:22px auto}.eyebrow{color:var(--blue);font-weight:800;font-size:12px;letter-spacing:.08em}.card{background:#121d30f5;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,4vw,30px);box-shadow:0 18px 55px #0005}h1{font-size:clamp(27px,5vw,39px);margin:10px 0}p{color:var(--muted);line-height:1.85}.stats,.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:space-between}.pill{background:#20334e;color:#d7e6ff;border-radius:99px;padding:7px 11px;font-size:13px}button{font:inherit;font-weight:750;border:0;border-radius:12px;padding:13px 18px;background:var(--blue);color:#071326;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#263750;color:var(--ink)}.progress{height:7px;background:#263750;border-radius:99px;overflow:hidden;margin:16px 0 22px}.bar{height:100%;width:0;background:var(--blue)}.qtext{font-size:clamp(18px,3.8vw,23px);font-weight:750;line-height:1.7;margin:10px 0 17px}.muted,.small{color:var(--muted)}.small{font-size:12px}.answers{display:grid;gap:10px;margin-top:15px}.answer{display:flex;align-items:center;gap:12px;text-align:right;background:var(--panel2);color:var(--ink);border:1px solid var(--line);width:100%;min-height:54px}.answer.selected{border-color:var(--blue);background:#203a5c}.letter{width:30px;height:30px;display:grid;place-items:center;background:#304766;border-radius:9px;flex:none}.visual{background:#0c1525;border:1px solid #344965;border-radius:15px;padding:12px;margin:14px 0}.matrix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:420px;margin:auto}.tile{aspect-ratio:1;display:grid;place-items:center;background:#17263c;border:1px solid #405674;border-radius:9px;min-width:0}.tile.missing{border:2px dashed var(--blue);color:var(--blue);font-size:34px;font-weight:800}.tile svg{width:100%;height:100%;display:block}.option-visual{display:flex;align-items:center;gap:10px}.option-visual .tile{width:56px;flex:none}.hidden{display:none!important}.result{text-align:center}.score{font-size:58px;font-weight:900;color:var(--blue)}.review{text-align:right;margin-top:20px}.review article{padding:13px 0;border-top:1px solid var(--line);line-height:1.8}.ok{color:var(--green)}.no{color:var(--red)}table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:10px;border:1px solid #405674}th{background:#20334e}td{background:#17263c}
+@media(max-width:520px){body{padding:9px}main{margin:10px auto}.card{border-radius:16px}.matrix{gap:5px}.tile{border-radius:6px}.row.controls button{flex:1}.option-visual .tile{width:49px}}
+</style></head><body><main>
+<div class="eyebrow">APTITUDE LAB · EMPLOYMENT-STYLE ASSESSMENT</div>
+<section id="intro" class="card"><h1>اختبار القدرات والاستدلال</h1>
+<p>تقييم تدريبي يحاكي أقساماً مستخدمة في اختبارات القبول والتوظيف: الاستدلال الاستقرائي بالأنماط البصرية، والاستدلال العددي، والاستدلال اللفظي، والاستنتاج المنطقي.</p>
+<div class="stats"><span class="pill">20 سؤالاً</span><span class="pill">20 دقيقة</span><span class="pill">مصفوفات SVG</span><span class="pill">يعمل دون إنترنت</span></div>
+<h3>أقسام التقييم</h3><ul class="muted" style="line-height:2"><li>استدلال استقرائي: مصفوفات وأنماط بصرية.</li><li>استدلال عددي: جداول ونسب ومعدلات.</li><li>استدلال لفظي: صحيح / خطأ / لا يمكن الجزم.</li><li>استنتاج منطقي: تطبيق قواعد وشروط.</li></ul>
+<p class="small">المصدر المنهجي: أنواع المهارات وأشكال الأسئلة مستندة إلى أمثلة واختبارات التدريب الوظيفي المنشورة من SHL. الأسئلة والرسومات هنا أصلية وليست أسئلة SHL سرية أو منسوخة. هذا تقييم تدريبي غير معياري ولا ينتج درجة IQ رسمية.</p><button id="start">ابدأ التقييم</button></section>
+<section id="test" class="card hidden"><div class="row"><span class="pill" id="counter">السؤال 1 / 20</span><span class="pill" id="clock">20:00</span><span class="pill" id="sectionName"></span></div><div class="progress"><div id="bar" class="bar"></div></div><div id="prompt" class="qtext"></div><div id="visual" class="visual hidden"></div><div id="answers" class="answers"></div><div class="row controls" style="margin-top:22px"><button id="previous" class="secondary">السابق</button><button id="continue" disabled>التالي</button></div></section>
+<section id="result" class="card result hidden"><div class="eyebrow">ASSESSMENT COMPLETE</div><h2>تقرير الأداء</h2><div class="score" id="score">0%</div><h3 id="rating"></h3><p id="report"></p><div id="breakdown" style="text-align:right;margin-top:20px"></div><div class="row controls" style="justify-content:center;margin-top:22px"><button id="reviewButton" class="secondary">مراجعة الإجابات</button><button id="again">إعادة التقييم</button></div><div id="review" class="review hidden"></div></section>
 </main>
 <script>
 "use strict";
-const questions=[
-{c:"الأنماط العددية",q:"ما العدد التالي في السلسلة: 2، 4، 8، 16، ؟",o:["18","24","32","36"],a:2,e:"كل عدد يساوي العدد السابق مضروباً في 2؛ لذلك 16 × 2 = 32."},
-{c:"الاستنتاج المنطقي",q:"كل الورود نباتات، وبعض النباتات سامة. ما الاستنتاج المؤكد؟",o:["كل الورود سامة","بعض الورود سامة","كل الورود نباتات","لا توجد ورود سامة"],a:2,e:"المعلومة المؤكدة الوحيدة هي أن جميع الورود تنتمي إلى مجموعة النباتات."},
-{c:"التصنيف",q:"أي عنصر لا ينتمي إلى المجموعة؟",o:["مثلث","مربع","دائرة","مستطيل"],a:2,e:"الدائرة لا تمتلك أضلاعاً مستقيمة، بخلاف الأشكال الثلاثة الأخرى."},
-{c:"الحساب الذهني",q:"إذا صنع 5 عمال 5 صناديق في 5 دقائق، فكم يحتاج 10 عمال لصنع 10 صناديق بالمعدل نفسه؟",o:["5 دقائق","10 دقائق","15 دقيقة","20 دقيقة"],a:0,e:"كل عامل يصنع صندوقاً واحداً في 5 دقائق؛ يعمل العمال العشرة بالتوازي، فيصنعون 10 صناديق في 5 دقائق."},
-{c:"الأنماط العددية",q:"ما العدد الناقص: 3، 6، 11، 18، 27، ؟",o:["34","36","38","40"],a:2,e:"الفروق بين الأعداد هي 3 ثم 5 ثم 7 ثم 9؛ الفرق التالي 11، وبالتالي 27 + 11 = 38."},
-{c:"الاستنتاج",q:"أحمد أطول من سامي، وسامي أطول من فهد. من الأقصر؟",o:["أحمد","سامي","فهد","لا يمكن تحديد ذلك"],a:2,e:"الترتيب من الأطول إلى الأقصر هو أحمد ثم سامي ثم فهد."},
-{c:"العلاقات",q:"الكتاب بالنسبة إلى القراءة مثل الشوكة بالنسبة إلى:",o:["الكتابة","الأكل","الطبخ","التنظيف"],a:1,e:"الكتاب أداة تُستخدم للقراءة، والشوكة أداة تُستخدم للأكل."},
-{c:"الأنماط الحرفية",q:"ما الحرف التالي في النمط: أ، ج، هـ، ز، ؟",o:["ح","ط","ي","ك"],a:1,e:"النمط يتقدم حرفين في ترتيب الأبجدية العربية: أ، ج، هـ، ز، ثم ط."},
-{c:"التفكير المكاني",q:"مكعب طُليت أوجهه الستة، ثم قُسّم إلى 8 مكعبات متساوية (2×2×2). كم مكعباً صغيراً له وجه مطلي واحد فقط؟",o:["0","4","6","8"],a:0,e:"عند تقسيم المكعب إلى 2×2×2، تقع المكعبات الصغيرة الثمانية كلها عند الزوايا، ولكل منها ثلاثة أوجه مطلية."},
-{c:"المتتاليات",q:"ما العدد التالي: 1، 1، 2، 3، 5، 8، ؟",o:["11","12","13","15"],a:2,e:"كل عدد يساوي مجموع العددين السابقين؛ 5 + 8 = 13."},
-{c:"الاستنتاج الزمني",q:"إذا كان اليوم الذي يسبق أمس هو الاثنين، فما اليوم؟",o:["الثلاثاء","الأربعاء","الخميس","الجمعة"],a:1,e:"إذا كان قبل أمس الاثنين، فأمس الثلاثاء واليوم الأربعاء."},
-{c:"المقارنة",q:"أي كسر هو الأكبر؟",o:["3/5","5/8","2/3","7/12"],a:2,e:"2/3 يساوي تقريباً 0.667، وهو أكبر من 5/8 = 0.625 وبقية الكسور."},
-{c:"حل المشكلات",q:"ثلاثة أصدقاء تقاسموا 24 قطعة بالتساوي، ثم أعطى كل واحد قطعتين. كم قطعة بقيت معهم مجتمعين؟",o:["12","16","18","20"],a:2,e:"أعطوا 3 × 2 = 6 قطع، فتبقى 24 − 6 = 18 قطعة."},
-{c:"الأنماط البصرية",q:"اختر الرمز الذي يكمل النمط: ▲ ■ ▲ ■ ▲ ؟",o:["▲","■","●","◆"],a:1,e:"النمط يتناوب بانتظام بين المثلث ثم المربع."},
-{c:"الحساب والاستنتاج",q:"مجموع عددين 30، والفرق بينهما 8. ما العدد الأكبر؟",o:["11","15","19","22"],a:2,e:"العددان هما 19 و11؛ مجموعهما 30 والفرق بينهما 8."}
+const S=(shape,count=1,rotation=0,fill="none")=>({shape,count,rotation,fill});
+const Q=[
+{t:"inductive",n:"الاستدلال الاستقرائي",p:"ما الشكل الذي يحل محل علامة الاستفهام؟",m:[S("circle",1),S("circle",2),S("circle",3),S("square",1),S("square",2),S("square",3),S("triangle",1),S("triangle",2),null],o:[S("triangle",3),S("triangle",1),S("square",3),S("circle",3)],a:0,e:"كل صف يحافظ على نوع الشكل، وكل عمود يزيد العدد من واحد إلى ثلاثة."},
+{t:"inductive",n:"الاستدلال الاستقرائي",p:"يتغير اتجاه السهم 90 درجة مع عقارب الساعة في كل خطوة. ما الاتجاه التالي؟",seq:["right","down","left"],o:["up","right","down","left"],a:0,e:"يمين، أسفل، يسار، ثم أعلى."},
+{t:"inductive",n:"الاستدلال الاستقرائي",p:"ما القطعة الناقصة؟ يزداد عدد النقاط في كل صف، ويدور ترتيبها 90 درجة بين الصفوف.",m:[S("dots",1,0),S("dots",2,0),S("dots",3,0),S("dots",1,90),S("dots",2,90),S("dots",3,90),S("dots",1,180),S("dots",2,180),null],o:[S("dots",3,180),S("dots",3,90),S("dots",2,180),S("dots",1,180)],a:0,e:"الصف الثالث يتطلب ثلاث نقاط باتجاه دوران 180 درجة."},
+{t:"inductive",n:"الاستدلال الاستقرائي",p:"اختر الشكل التالي في السلسلة.",seq:["circle","square","triangle","circle","square"],o:[S("circle"),S("square"),S("triangle"),S("diamond")],a:2,e:"تتكرر الأشكال بالترتيب: دائرة، مربع، مثلث."},
+{t:"inductive",n:"الاستدلال الاستقرائي",p:"أي مضلع يكمل المصفوفة؟",m:[S("triangle"),S("square"),S("pentagon"),S("square"),S("pentagon"),S("hexagon"),S("pentagon"),S("hexagon"),null],o:[S("heptagon"),S("triangle"),S("hexagon"),S("square")],a:0,e:"يزداد عدد الأضلاع واحداً في كل خطوة؛ الشكل الناقص سباعي الأضلاع."},
+{t:"inductive",n:"الاستدلال الاستقرائي",p:"تتضاعف مساحة الجزء المظلل في كل خطوة. ما الشكل التالي؟",seq:["quarter","half","full"],o:[S("empty"),S("quarter"),S("half"),S("full")],a:3,e:"النسبة المظللة تنتقل من ربع إلى نصف ثم إلى كامل الدائرة."},
+{t:"inductive",n:"الاستدلال الاستقرائي",p:"يدور الرمز 45 درجة مع عقارب الساعة في كل خانة. ما زاوية دوران الرمز الناقص؟",m:[S("diamond",1,0),S("diamond",1,45),S("diamond",1,90),S("diamond",1,45),S("diamond",1,90),S("diamond",1,135),S("diamond",1,90),S("diamond",1,135),null],o:[S("diamond",1,180),S("diamond",1,90),S("diamond",1,45),S("diamond",1,225)],a:0,e:"الصف الأخير يكمل الزوايا: 90 ثم 135 ثم 180 درجة."},
+{t:"inductive",n:"الاستدلال الاستقرائي",p:"عدد الخطوط يزيد خطاً واحداً في كل خطوة. اختر الشكل التالي.",seq:["lines1","lines2","lines3"],o:[S("lines1"),S("lines2"),S("lines3"),S("lines4")],a:3,e:"بعد خط وثلاثة؟ التسلسل المعروض خط، خطان، ثلاثة خطوط؛ التالي أربعة."},
+{t:"numerical",n:"الاستدلال العددي",p:"يوضح الجدول عدد الطلبات في أسبوعين. أي فرع حقق أكبر زيادة؟",table:[["الفرع","الأسبوع 1","الأسبوع 2"],["أ","120","150"],["ب","90","130"],["ج","160","180"],["د","100","145"]],o:["أ","ب","ج","د"],a:3,e:"الزيادات: أ=30، ب=40، ج=20، د=45. الأكبر هو الفرع د."},
+{t:"numerical",n:"الاستدلال العددي",p:"سعر منتج 240 ديناراً وخُفّض بنسبة 15%. ما سعره بعد الخصم؟",o:["196","204","210","216"],a:1,e:"15% من 240 تساوي 36؛ السعر النهائي 204."},
+{t:"numerical",n:"الاستدلال العددي",p:"ما متوسط القيم 12 و18 و24 و30؟",o:["18","20","21","22"],a:2,e:"مجموع القيم 84، والقسمة على 4 تعطينا 21."},
+{t:"numerical",n:"الاستدلال العددي",p:"آلة تنتج 48 قطعة في 6 دقائق. كم قطعة تنتج في 15 دقيقة بالمعدل نفسه؟",o:["96","108","120","144"],a:2,e:"المعدل 8 قطع في الدقيقة؛ خلال 15 دقيقة تنتج 120."},
+{t:"numerical",n:"الاستدلال العددي",p:"في شركة 40 موظفاً، 30% منهم يعملون عن بُعد. كم عددهم؟",o:["10","12","14","16"],a:1,e:"30% × 40 = 12."},
+{t:"verbal",n:"الاستدلال اللفظي",p:"المعلومة: «تفتح المكتبة من الأحد إلى الخميس. ويُغلق قسم المراجع يوم الثلاثاء للصيانة». العبارة: «المكتبة كلها مغلقة الثلاثاء».",o:["صحيح","خطأ","لا يمكن الجزم"],a:1,e:"المغلق هو قسم المراجع فقط؛ ولا تقول المعلومة إن المكتبة كلها مغلقة."},
+{t:"verbal",n:"الاستدلال اللفظي",p:"المعلومة: «كل من أكمل البرنامج حصل على شهادة». سامر لم يحصل على شهادة. هل نستنتج أنه لم يكمل البرنامج؟",o:["صحيح","خطأ","لا يمكن الجزم"],a:0,e:"وفق القاعدة المعطاة، كل من أكمل حصل على شهادة؛ عدم حصوله عليها يعني أنه لم يكمل."},
+{t:"verbal",n:"الاستدلال اللفظي",p:"المعلومة: «ارتفعت مبيعات المتجر في مارس مقارنة بفبراير، لكن التقرير لا يذكر الأرباح». العبارة: «أرباح المتجر ارتفعت في مارس».",o:["صحيح","خطأ","لا يمكن الجزم"],a:2,e:"ارتفاع المبيعات لا يثبت ارتفاع الأرباح؛ لا توجد بيانات عن التكاليف."},
+{t:"deductive",n:"الاستنتاج المنطقي",p:"ثلاث مهام (أ، ب، ج): يجب تنفيذ أ قبل ب، وج بعد ب. ما الترتيب الصحيح؟",o:["أ ثم ب ثم ج","ب ثم أ ثم ج","ج ثم ب ثم أ","أ ثم ج ثم ب"],a:0,e:"الشرطان يفرضان أ قبل ب وب قبل ج."},
+{t:"deductive",n:"الاستنتاج المنطقي",p:"كل الأجهزة في الغرفة الزرقاء تعمل بالطاقة الشمسية. الجهاز X في الغرفة الزرقاء. ما الذي يلزم؟",o:["X يعمل بالطاقة الشمسية","X لا يعمل بالطاقة الشمسية","كل أجهزة المبنى شمسية","لا يمكن معرفة نوع X"],a:0,e:"تنطبق قاعدة الغرفة الزرقاء على الجهاز X."},
+{t:"deductive",n:"الاستنتاج المنطقي",p:"رمز الدخول يتكون من رقمين: الأول زوجي، والثاني أكبر منه. أي رمز يحقق الشرطين؟",o:["3 - 8","6 - 4","4 - 7","5 - 9"],a:2,e:"4 عدد زوجي و7 أكبر منه."},
+{t:"deductive",n:"الاستنتاج المنطقي",p:"أربعة أشخاص في صف. ليلى قبل مازن، ومازن قبل نور، ونور قبل علي. من يقف ثالثاً؟",o:["ليلى","مازن","نور","علي"],a:2,e:"الترتيب: ليلى، مازن، نور، علي. إذن نور ثالثة."}
 ];
-let current=0,answers=Array(questions.length).fill(null),startedAt=0,timerId=null,elapsed=0;
+function svg(spec){
+ const ns="http://www.w3.org/2000/svg",el=document.createElementNS(ns,"svg");el.setAttribute("viewBox","0 0 100 100");
+ const g=document.createElementNS(ns,"g");g.setAttribute("transform","translate(50 50) rotate("+(spec.rotation||0)+")");el.append(g);
+ const add=(tag,attrs)=>{const x=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>x.setAttribute(k,v));g.append(x)};
+ const stroke="#dbeafe",fill=spec.fill==="solid"?"#78aaff":"none",shape=spec.shape;
+ const poly=points=>add("polygon",{points,fill,stroke,"stroke-width":5,"stroke-linejoin":"round"});
+ if(shape==="circle"){for(let i=0;i<spec.count;i++)add("circle",{cx:0,cy:0,r:22-i*5,fill,stroke,"stroke-width":4})}
+ else if(shape==="square"){for(let i=0;i<spec.count;i++){let z=42-i*8;add("rect",{x:-z,y:-z,width:2*z,height:2*z,fill,stroke,"stroke-width":4})}}
+ else if(shape==="triangle"){let z=42;poly("0,-"+z+" "+z+","+z+" -"+z+","+z)}
+ else if(shape==="diamond")poly("0,-38 30,0 0,38 -30,0");
+ else if(["pentagon","hexagon","heptagon"].includes(shape)){let n={pentagon:5,hexagon:6,heptagon:7}[shape],pts=[];for(let i=0;i<n;i++){let a=2*Math.PI*i/n-Math.PI/2;pts.push(Math.cos(a)*39+","+Math.sin(a)*39)}poly(pts.join(" "))}
+ else if(shape==="dots"){for(let i=0;i<spec.count;i++){let a=2*Math.PI*i/spec.count-Math.PI/2;add("circle",{cx:Math.cos(a)*23,cy:Math.sin(a)*23,r:7,fill:"#78aaff",stroke:"none"})}}
+ else if(shape==="arrow")add("path",{d:"M -34 0 L 22 0 M 5 -17 L 24 0 L 5 17",fill:"none",stroke,"stroke-width":8,"stroke-linecap":"round","stroke-linejoin":"round"});
+ else if(["quarter","half","full","empty"].includes(shape)){add("circle",{cx:0,cy:0,r:38,fill:"#243b5b",stroke,"stroke-width":4});if(shape==="full")add("circle",{cx:0,cy:0,r:38,fill:"#78aaff",stroke,"stroke-width":4});if(shape==="half")add("path",{d:"M0 -38 A38 38 0 0 1 0 38 L0 -38",fill:"#78aaff"});if(shape==="quarter")add("path",{d:"M0 0 L0 -38 A38 38 0 0 1 38 0 Z",fill:"#78aaff"})}
+ else if(shape.startsWith("lines")){let n=Number(shape.slice(-1));for(let i=0;i<n;i++){let x=-30+i*20;add("line",{x1:x,y1:-30,x2:x,y2:30,stroke,"stroke-width":5,"stroke-linecap":"round"})}}
+ return el;
+}
+let idx=0,answers=Array(Q.length).fill(null),remaining=1200,timer=null;
 const $=id=>document.getElementById(id);
-function show(section){["intro","quiz","result"].forEach(id=>$(id).classList.toggle("hidden",id!==section))}
-function render(){
- const q=questions[current];
- $("counter").textContent="السؤال "+(current+1)+" من "+questions.length;
- $("bar").style.width=((current+1)/questions.length*100)+"%";
- $("category").textContent=q.c;$("question").textContent=q.q;$("options").replaceChildren();
- q.o.forEach((value,index)=>{
-  const button=document.createElement("button");button.type="button";
-  button.className="option"+(answers[current]===index?" selected":"");
-  const letter=document.createElement("span");letter.className="letter";letter.textContent=["أ","ب","ج","د"][index];
-  const label=document.createElement("span");label.textContent=value;
-  button.append(letter,label);button.setAttribute("aria-pressed",answers[current]===index?"true":"false");
-  button.addEventListener("click",()=>{answers[current]=index;render()});$("options").append(button);
- });
- $("back").disabled=current===0;$("next").disabled=answers[current]===null;
- $("next").textContent=current===questions.length-1?"إنهاء الاختبار":"التالي";
-}
-function updateTimer(){
- elapsed=Math.floor((Date.now()-startedAt)/1000);
- $("timer").textContent=String(Math.floor(elapsed/60)).padStart(2,"0")+":"+String(elapsed%60).padStart(2,"0");
-}
-function start(){
- if(timerId)clearInterval(timerId);current=0;answers=Array(questions.length).fill(null);
- startedAt=Date.now();elapsed=0;$("timer").textContent="00:00";
- timerId=setInterval(updateTimer,1000);show("quiz");render();
-}
-function finish(){
- clearInterval(timerId);timerId=null;updateTimer();
- const score=answers.reduce((sum,answer,index)=>sum+(answer===questions[index].a?1:0),0);
- $("score").textContent=score+" / "+questions.length;
- let level,summary;
- if(score>=13){level="أداء ممتاز";summary="حققت نتيجة مرتفعة في هذه المجموعة من مسائل التفكير."}
- else if(score>=10){level="أداء قوي";summary="أجبت عن معظم الأسئلة بصورة صحيحة."}
- else if(score>=7){level="أداء متوسط";summary="حللت عدداً جيداً من الأسئلة، ويمكنك التحسن بالممارسة."}
- else{level="فرصة للتطور";summary="راجع تفسيرات الإجابات ثم جرّب الاختبار مرة أخرى."}
- $("level").textContent=level;$("summary").textContent=summary+" · الزمن: "+$("timer").textContent;
- $("review").classList.add("hidden");$("showReview").textContent="مراجعة الإجابات";show("result");
-}
-function toggleReview(){
- const panel=$("review");
- if(!panel.classList.contains("hidden")){panel.classList.add("hidden");$("showReview").textContent="مراجعة الإجابات";return}
- panel.replaceChildren();
- questions.forEach((q,index)=>{
-  const item=document.createElement("div");item.className="review-item";
-  const title=document.createElement("strong");title.textContent=(index+1)+". "+q.q;
-  const status=document.createElement("div");status.className=answers[index]===q.a?"correct":"wrong";
-  status.textContent=answers[index]===q.a?"إجابة صحيحة":"إجابة غير صحيحة";
-  const answer=document.createElement("div");answer.textContent="إجابتك: "+(answers[index]===null?"لم تجب":q.o[answers[index]])+" · الإجابة الصحيحة: "+q.o[q.a];
-  const explanation=document.createElement("div");explanation.className="note";explanation.textContent=q.e;
-  item.append(title,status,answer,explanation);panel.append(item);
- });
- panel.classList.remove("hidden");$("showReview").textContent="إخفاء المراجعة";
-}
-$("start").addEventListener("click",start);$("retry").addEventListener("click",start);
-$("back").addEventListener("click",()=>{if(current>0){current--;render()}});
-$("next").addEventListener("click",()=>{if(answers[current]===null)return;if(current<questions.length-1){current++;render()}else finish()});
-$("showReview").addEventListener("click",toggleReview);
-</script>
-</body>
-</html>
+function show(id){["intro","test","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function tile(spec,missing=false){let d=document.createElement("div");d.className="tile"+(missing?" missing":"");if(missing)d.textContent="?";else d.append(svg(spec));return d}
+function renderVisual(item){let box=$("visual");box.replaceChildren();box.classList.remove("hidden");if(item.m){let m=document.createElement("div");m.className="matrix";item.m.forEach(x=>m.append(tile(x,!x)));box.append(m)}else if(item.seq){let m=document.createElement("div");m.style.cssText="display:flex;justify-content:center;gap:8px;flex-wrap:wrap";item.seq.forEach(x=>{let shape=["right","down","left","up"].includes(x)?"arrow":x;let rot={right:0,down:90,left:180,up:270}[x]||0;m.append(tile(S(shape,1,rot)))});box.append(m)}else if(item.table){let t=document.createElement("table");item.table.forEach((row,i)=>{let tr=document.createElement("tr");row.forEach(v=>{let c=document.createElement(i===0?"th":"td");c.textContent=v;tr.append(c)});t.append(tr)});box.append(t)}}
+function render(){let item=Q[idx];$("counter").textContent="السؤال "+(idx+1)+" / "+Q.length;$("sectionName").textContent=item.n;$("bar").style.width=((idx+1)/Q.length*100)+"%";$("prompt").textContent=item.p;if(item.m||item.seq||item.table)renderVisual(item);else $("visual").classList.add("hidden");let box=$("answers");box.replaceChildren();item.o.forEach((opt,i)=>{let b=document.createElement("button");b.className="answer"+(answers[idx]===i?" selected":"");if(typeof opt==="object"){let pv=document.createElement("span");pv.className="option-visual";pv.append(tile(opt));let l=document.createElement("span");l.textContent=["أ","ب","ج","د"][i];b.append(pv,l)}else{let l=document.createElement("span");l.className="letter";l.textContent=["أ","ب","ج","د"][i];let v=document.createElement("span");v.textContent=opt;b.append(l,v)}b.onclick=()=>{answers[idx]=i;render()};box.append(b)});$("previous").disabled=idx===0;$("continue").disabled=answers[idx]===null;$("continue").textContent=idx===Q.length-1?"إنهاء التقييم":"التالي"}
+function clockTick(){let m=Math.floor(remaining/60),s=remaining%60;$("clock").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");if(remaining<=0){finish();return}remaining--}
+function start(){clearInterval(timer);idx=0;answers=Array(Q.length).fill(null);remaining=1200;clockTick();show("test");render();timer=setInterval(clockTick,1000)}
+function finish(){clearInterval(timer);timer=null;let score=Q.reduce((n,x,i)=>n+(answers[i]===x.a?1:0),0),pct=Math.round(score/Q.length*100);$("score").textContent=pct+"%";$("rating").textContent=pct>=85?"أداء قوي جداً":pct>=70?"أداء جيد":pct>=50?"أداء متوسط":"تحتاج إلى تدريب إضافي";$("report").textContent="إجابات صحيحة: "+score+" من "+Q.length+". هذه نتيجة تدريبية وليست درجة IQ أو مقارنة معيارية بالسكان.";let groups={};Q.forEach((x,i)=>{groups[x.t]??={n:0,total:0};groups[x.t].total++;if(answers[i]===x.a)groups[x.t].n++});let names={inductive:"الاستدلال الاستقرائي",numerical:"الاستدلال العددي",verbal:"الاستدلال اللفظي",deductive:"الاستنتاج المنطقي"};$("breakdown").replaceChildren();Object.entries(groups).forEach(([k,v])=>{let p=document.createElement("p");p.textContent=names[k]+": "+v.n+" / "+v.total;$("breakdown").append(p)});$("review").classList.add("hidden");show("result")}
+function review(){let r=$("review");if(!r.classList.contains("hidden")){r.classList.add("hidden");return}r.replaceChildren();Q.forEach((x,i)=>{let a=document.createElement("article"),h=document.createElement("strong"),s=document.createElement("div"),ans=document.createElement("div"),why=document.createElement("div");h.textContent=(i+1)+". "+x.p;s.className=answers[i]===x.a?"ok":"no";s.textContent=answers[i]===x.a?"إجابة صحيحة":"إجابة غير صحيحة / بلا إجابة";ans.textContent="إجابتك: "+(answers[i]===null?"لم تجب":typeof x.o[answers[i]]==="object"?"الخيار "+["أ","ب","ج","د"][answers[i]]:x.o[answers[i]])+" · الصحيحة: "+(typeof x.o[x.a]==="object"?"الخيار "+["أ","ب","ج","د"][x.a]:x.o[x.a]);why.className="small";why.textContent=x.e;a.append(h,s,ans,why);r.append(a)});r.classList.remove("hidden")}
+$("start").onclick=start;$("again").onclick=start;$("reviewButton").onclick=review;$("previous").onclick=()=>{if(idx>0){idx--;render()}};$("continue").onclick=()=>{if(answers[idx]===null)return;if(idx<Q.length-1){idx++;render()}else finish()};
+</script></body></html>
