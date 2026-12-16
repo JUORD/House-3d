@@ -66,7 +66,7 @@ function shapeSvg(spec){
 }
 const spec=(shape,n=1,rot=0,fill=false)=>({shape,n,rot,fill});
 const Q=[];
-function addMatrix(title,prompt,grid,correct,choices,explain){Q.push({type:"visual",section:"الاستدلال الاستقرائي",title,prompt,grid,choices,answer:correct,explain})}
+function addMatrix(title,prompt,grid,correct,choices,explain){Q.push({type:"visual",section:"الاستدلال الاستقرائي",title,prompt,grid,choices,answer:choices.indexOf(correct),explain})}
 function addSequenceSet(){
  const families=[
   {name:"تزايد العدد",shape:"dots",vals:[1,2,3,2,3,4,3,4,5],rule:"يزداد عدد العناصر بمقدار عنصر واحد في كل انتقال."},
@@ -74,9 +74,9 @@ function addSequenceSet(){
   {name:"الدوران المنتظم",shape:"triangle",vals:[0,45,90,45,90,135,90,135,180],rule:"يدور الشكل 45 درجة باتجاه عقارب الساعة في كل خطوة."},
   {name:"تغير التعبئة",shape:"square",vals:[0,1,0,1,0,1,0,1,0],rule:"تتبادل الخانات بين الشكل المجوف والممتلئ."},
   {name:"تغير الشكل",shapes:["circle","square","triangle","square","triangle","diamond","triangle","diamond","pentagon"],rule:"تتكرر دورة الأشكال الأربعة بالترتيب نفسه."},
-  {name:"تزايد الأضلاع",shapes:["triangle","square","pentagon","hexagon","heptagon","octagon"],rule:"يزداد عدد أضلاع المضلع ضلعاً واحداً في كل مرة."}
+  {name:"تزايد الأضلاع",shapes:["triangle","square","pentagon","square","pentagon","hexagon","pentagon","hexagon","heptagon"],rule:"يزداد عدد أضلاع المضلع ضلعاً واحداً في كل انتقال."}
  ];
- families.slice(0,5).forEach((f,k)=>{
+ families.forEach((f,k)=>{
   const cells=[];
   for(let r=0;r<3;r++)for(let c=0;c<3;c++){let j=r*3+c;if(j===8){cells.push(null);continue}let ix=j;
    if(f.vals)cells.push(spec(f.shape,f.name==="الدوران المنتظم"?1:(f.name==="تغير التعبئة"?1:f.vals[ix]),f.name==="الدوران المنتظم"?f.vals[ix]:0,f.name==="تغير التعبئة"?!!f.vals[ix]:false));
@@ -86,8 +86,12 @@ function addSequenceSet(){
   if(f.vals){let v=f.vals[8];ans=spec(f.shape,f.name==="الدوران المنتظم"?1:(f.name==="تغير التعبئة"?1:v),f.name==="الدوران المنتظم"?v:0,f.name==="تغير التعبئة"?!!v:false)}
   else ans=spec(f.shapes[8]);
   let wrong=[spec(f.shape,1,0,false),spec(f.shape,2,90,true),spec("diamond",1,180,false)];
-  if(f.name==="تغير الشكل")wrong=[spec("triangle"),spec("pentagon"),spec("hexagon")];
-  if(f.name==="تزايد الأضلاع")wrong=[spec("triangle"),spec("pentagon"),spec("square")];
+  if(f.name==="تزايد العدد")wrong=[spec("dots",2),spec("dots",4),spec("dots",6)];
+  if(f.name==="تناقص العدد")wrong=[spec("bars",1),spec("bars",3),spec("bars",4)];
+  if(f.name==="الدوران المنتظم")wrong=[spec("triangle",1,90),spec("triangle",1,135),spec("triangle",1,225)];
+  if(f.name==="تغير التعبئة")wrong=[spec("square",1,0,true),spec("diamond"),spec("circle")];
+  if(f.name==="تغير الشكل")wrong=[spec("hexagon"),spec("square"),spec("circle")];
+  if(f.name==="تزايد الأضلاع")wrong=[spec("octagon"),spec("hexagon"),spec("triangle")];
   addMatrix(f.name,"اختر العنصر الذي يكمل المصفوفة. ابحث عن القاعدة التي تنطبق على الصفوف والأعمدة.",cells,ans,[ans,...wrong],f.rule);
  });
 }
@@ -102,7 +106,7 @@ const matrixRules=[
  {name:"موضع النقاط",rots:[[0,90,180],[90,180,270],[180,270,0]],rule:"يتغير موضع المجموعة بربع دورة في كل انتقال."},
  {name:"تكرار الدورة",shapes:[["circle","triangle","square"],["triangle","square","circle"],["square","circle","triangle"]],rule:"كل صف يزيح ترتيب الأشكال خانة واحدة إلى اليسار."}
 ];
-matrixRules.slice(0,4).forEach((r,ri)=>{
+matrixRules.forEach((r,ri)=>{
  let grid=[];
  for(let y=0;y<3;y++)for(let x=0;x<3;x++){
   if(y===2&&x===2){grid.push(null);continue}
@@ -115,9 +119,42 @@ matrixRules.slice(0,4).forEach((r,ri)=>{
  let wrong=[spec("circle",2),spec("diamond",1,90),spec("square",3,true)];
  if(r.counts)wrong=[spec(ri===5?"bars":"dots",4),spec(ri===5?"bars":"dots",6),spec(ri===5?"bars":"dots",8)];
  if(r.rots)wrong=[spec("triangle",1,90),spec("triangle",1,180),spec("triangle",1,225)];
- if(r.fills)wrong=[spec("square",1,0,true),spec("square",1,0,false),spec("diamond",1,0,true)];
- if(r.shapes)wrong=[spec("circle"),spec("triangle"),spec("square")];
+ if(r.fills)wrong=[spec("square",1,0,true),spec("diamond"),spec("circle")];
+ if(r.shapes)wrong=ri===7?[spec("circle"),spec("diamond"),spec("square")]:[spec("circle"),spec("triangle"),spec("square")];
  addMatrix(r.name,"حدد الشكل أو التركيب الذي يجب أن يظهر في الخانة الفارغة.",grid,ans,[ans,...wrong],r.rule);
+});
+const extraMatrixSets=[
+ {name:"مصفوفة عددية بصرية A",shape:"dots",values:[2,3,4,3,4,5,4,5],answer:6,wrong:[3,5,7],rule:"يزداد عدد النقاط واحداً عند الانتقال يميناً أو إلى الأسفل."},
+ {name:"مصفوفة عددية بصرية B",shape:"bars",values:[7,6,5,6,5,4,5,4],answer:3,wrong:[2,4,6],rule:"ينقص عدد الخطوط واحداً في كل انتقال أفقي أو رأسي."},
+ {name:"مصفوفة عددية بصرية C",shape:"dots",values:[1,3,5,3,5,7,5,7],answer:9,wrong:[6,8,10],rule:"يزداد العدد بمقدار اثنين أفقياً وعمودياً."},
+ {name:"مصفوفة الإطارات المتداخلة",shape:"square",values:[1,2,3,2,3,4,3,4],answer:5,wrong:[2,3,6],rule:"يزداد عدد الإطارات المتداخلة واحداً في كل انتقال."},
+ {name:"مصفوفة الدوران A",shape:"triangle",rotations:[0,30,60,30,60,90,60,90],answer:120,wrong:[90,150,180],rule:"يتقدم اتجاه المثلث 30 درجة أفقياً وعمودياً."},
+ {name:"مصفوفة الدوران B",shape:"arrow",rotations:[0,90,180,90,180,270,180,270],answer:0,wrong:[90,180,270],rule:"يتغير اتجاه السهم بربع دورة في كل خطوة؛ بعد 270 درجة يعود إلى الصفر."},
+ {name:"مصفوفة التعبئة",shape:"circle",fills:[0,1,0,1,0,1,0,1],answer:0,wrong:[1,2,3],rule:"تتناوب الدائرة بين المظهر المجوف والممتلئ في نمط رقعة."},
+ {name:"مصفوفة الأشكال المتتابعة",shapes:["circle","square","triangle","square","triangle","diamond","triangle","diamond"],answer:"pentagon",wrong:["hexagon","circle","square"],rule:"كل صف يبدأ بالشكل السابق التالي في دورة الأشكال، ثم يتقدم خطوة."},
+ {name:"مصفوفة الخطوط المتراكمة",shape:"bars",values:[1,2,3,2,3,4,3,4],answer:5,wrong:[1,3,6],rule:"يزداد عدد الخطوط واحداً عند كل انتقال في الصف والعمود."},
+ {name:"مصفوفة الأقواس",shape:"arcs",values:[1,2,3,2,3,4,3,4],answer:5,wrong:[2,3,6],rule:"يضاف قوس واحد في كل انتقال أفقي أو رأسي."}
+];
+extraMatrixSets.forEach(r=>{
+ const grid=r.shapes||r.values||r.rotations||r.fills;
+ const cells=grid.map((v,i)=>{
+  if(r.shapes)return spec(v);
+  if(r.rotations)return spec(r.shape,1,v);
+  if(r.fills)return spec(r.shape,1,0,!!v);
+  return spec(r.shape,v);
+ });
+ cells.push(null);
+ let answer;
+ if(r.shapes)answer=spec(r.answer);
+ else if(r.rotations)answer=spec(r.shape,1,r.answer);
+ else if(r.fills)answer=spec(r.shape,1,0,!!r.answer);
+ else answer=spec(r.shape,r.answer);
+ let wrong;
+ if(r.shapes)wrong=r.wrong.map(v=>spec(v));
+ else if(r.rotations)wrong=r.wrong.map(v=>spec(r.shape,1,v));
+ else if(r.fills)wrong=[spec(r.shape,1,0,true),spec("diamond"),spec("square")];
+ else wrong=r.wrong.map(v=>spec(r.shape,v));
+ addMatrix(r.name,"حدد الشكل الذي يكمل المصفوفة وفق القاعدة المتكررة.",cells,answer,[answer,...wrong],r.rule);
 });
 const transformSets=[
  {name:"تحول الشكل",seq:[spec("triangle"),spec("square"),spec("pentagon"),spec("hexagon")],answer:spec("heptagon"),choices:[spec("heptagon"),spec("octagon"),spec("triangle"),spec("circle")],ex:"يتحول الشكل إلى مضلع يملك ضلعاً إضافياً في كل خطوة."},
@@ -127,7 +164,7 @@ const transformSets=[
  {name:"تغير الأقواس",seq:[spec("arcs",1),spec("arcs",2),spec("arcs",3),spec("arcs",4)],answer:spec("arcs",5),choices:[spec("arcs",2),spec("arcs",3),spec("arcs",5),spec("arcs",6)],ex:"يزداد عدد الأقواس بمقدار قوس واحد."},
  {name:"انعكاس التعبئة",seq:[spec("circle",1,0,false),spec("circle",1,0,true),spec("square",1,0,false),spec("square",1,0,true)],answer:spec("triangle",1,0,false),choices:[spec("triangle",1,0,false),spec("triangle",1,0,true),spec("diamond",1,0,false),spec("circle",1,0,true)],ex:"تظهر كل هيئة أولاً مجوفة ثم ممتلئة، وبعد المربع يأتي المثلث المجوف."}
 ];
-transformSets.slice(0,3).forEach((x,i)=>Q.push({type:"sequence",section:"الاستدلال الاستقرائي",title:x.name,prompt:"انظر إلى تسلسل الأشكال من اليمين إلى اليسار. أي شكل يمثل الخطوة التالية؟",sequence:x.seq,choices:x.choices,answer:x.choices.findIndex(v=>JSON.stringify(v)===JSON.stringify(x.answer)),explain:x.ex}));
+transformSets.forEach((x,i)=>Q.push({type:"sequence",section:"الاستدلال الاستقرائي",title:x.name,prompt:"انظر إلى تسلسل الأشكال من اليمين إلى اليسار. أي شكل يمثل الخطوة التالية؟",sequence:x.seq,choices:x.choices,answer:x.choices.findIndex(v=>JSON.stringify(v)===JSON.stringify(x.answer)),explain:x.ex}));
 const NUM=[
  ["بلغ إنتاج مصنع 1,250 وحدة في الربع الأول و1,475 في الربع الثاني. ما نسبة الزيادة تقريباً؟",["12%","15%","18%","22%"],2,"الزيادة 225 وحدة. 225 ÷ 1250 = 18%."],
  ["ارتفع سعر جهاز من 800 إلى 920 ديناراً. ما نسبة الارتفاع؟",["10%","12%","15%","20%"],2,"الزيادة 120؛ وبقسمتها على السعر الأصلي 800 نحصل على 15%."],
