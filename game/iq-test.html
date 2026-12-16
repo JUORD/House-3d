@@ -69,14 +69,14 @@ const Q=[];
 function addMatrix(title,prompt,grid,correct,choices,explain){Q.push({type:"visual",section:"الاستدلال الاستقرائي",title,prompt,grid,choices,answer:correct,explain})}
 function addSequenceSet(){
  const families=[
-  {name:"تزايد العدد",shape:"dots",vals:[1,2,3,4,5,6],rule:"يزداد عدد العناصر بمقدار عنصر واحد في كل انتقال."},
-  {name:"تناقص العدد",shape:"bars",vals:[6,5,4,3,2,1],rule:"ينقص عدد الخطوط بمقدار خط واحد في كل انتقال."},
-  {name:"الدوران المنتظم",shape:"triangle",vals:[0,45,90,135,180,225],rule:"يدور الشكل 45 درجة باتجاه عقارب الساعة في كل خطوة."},
-  {name:"تغير التعبئة",shape:"square",vals:[0,1,0,1,0,1],rule:"تتبادل الخانات بين الشكل المجوف والممتلئ."},
-  {name:"تغير الشكل",shapes:["circle","square","triangle","diamond","circle","square"],rule:"تتكرر دورة الأشكال الأربعة بالترتيب نفسه."},
+  {name:"تزايد العدد",shape:"dots",vals:[1,2,3,2,3,4,3,4,5],rule:"يزداد عدد العناصر بمقدار عنصر واحد في كل انتقال."},
+  {name:"تناقص العدد",shape:"bars",vals:[6,5,4,5,4,3,4,3,2],rule:"ينقص عدد الخطوط بمقدار خط واحد في كل انتقال."},
+  {name:"الدوران المنتظم",shape:"triangle",vals:[0,45,90,45,90,135,90,135,180],rule:"يدور الشكل 45 درجة باتجاه عقارب الساعة في كل خطوة."},
+  {name:"تغير التعبئة",shape:"square",vals:[0,1,0,1,0,1,0,1,0],rule:"تتبادل الخانات بين الشكل المجوف والممتلئ."},
+  {name:"تغير الشكل",shapes:["circle","square","triangle","square","triangle","diamond","triangle","diamond","pentagon"],rule:"تتكرر دورة الأشكال الأربعة بالترتيب نفسه."},
   {name:"تزايد الأضلاع",shapes:["triangle","square","pentagon","hexagon","heptagon","octagon"],rule:"يزداد عدد أضلاع المضلع ضلعاً واحداً في كل مرة."}
  ];
- families.forEach((f,k)=>{
+ families.slice(0,5).forEach((f,k)=>{
   const cells=[];
   for(let r=0;r<3;r++)for(let c=0;c<3;c++){let j=r*3+c;if(j===8){cells.push(null);continue}let ix=j;
    if(f.vals)cells.push(spec(f.shape,f.name==="الدوران المنتظم"?1:(f.name==="تغير التعبئة"?1:f.vals[ix]),f.name==="الدوران المنتظم"?f.vals[ix]:0,f.name==="تغير التعبئة"?!!f.vals[ix]:false));
@@ -127,7 +127,7 @@ const transformSets=[
  {name:"تغير الأقواس",seq:[spec("arcs",1),spec("arcs",2),spec("arcs",3),spec("arcs",4)],answer:spec("arcs",5),choices:[spec("arcs",2),spec("arcs",3),spec("arcs",5),spec("arcs",6)],ex:"يزداد عدد الأقواس بمقدار قوس واحد."},
  {name:"انعكاس التعبئة",seq:[spec("circle",1,0,false),spec("circle",1,0,true),spec("square",1,0,false),spec("square",1,0,true)],answer:spec("triangle",1,0,false),choices:[spec("triangle",1,0,false),spec("triangle",1,0,true),spec("diamond",1,0,false),spec("circle",1,0,true)],ex:"تظهر كل هيئة أولاً مجوفة ثم ممتلئة، وبعد المربع يأتي المثلث المجوف."}
 ];
-transformSets.forEach((x,i)=>Q.push({type:"sequence",section:"الاستدلال الاستقرائي",title:x.name,prompt:"انظر إلى تسلسل الأشكال من اليمين إلى اليسار. أي شكل يمثل الخطوة التالية؟",sequence:x.seq,choices:x.choices,answer:x.choices.findIndex(v=>JSON.stringify(v)===JSON.stringify(x.answer)),explain:x.ex}));
+transformSets.slice(0,2).forEach((x,i)=>Q.push({type:"sequence",section:"الاستدلال الاستقرائي",title:x.name,prompt:"انظر إلى تسلسل الأشكال من اليمين إلى اليسار. أي شكل يمثل الخطوة التالية؟",sequence:x.seq,choices:x.choices,answer:x.choices.findIndex(v=>JSON.stringify(v)===JSON.stringify(x.answer)),explain:x.ex}));
 const NUM=[
  ["بلغ إنتاج مصنع 1,250 وحدة في الربع الأول و1,475 في الربع الثاني. ما نسبة الزيادة تقريباً؟",["12%","15%","18%","22%"],2,"الزيادة 225 وحدة. 225 ÷ 1250 = 18%."],
  ["ارتفع سعر جهاز من 800 إلى 920 ديناراً. ما نسبة الارتفاع؟",["10%","12%","15%","20%"],2,"الزيادة 120؛ وبقسمتها على السعر الأصلي 800 نحصل على 15%."],
