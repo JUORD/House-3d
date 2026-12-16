@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>اختبار الذكاء المنطقي</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f32;--panel2:#1a2940;--text:#eef4ff;--muted:#a8b6cc;--accent:#70a7ff;--good:#45d49a;--bad:#ff7272}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b2b47 0,#0b1220 55%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);min-height:100vh;padding:16px}
+.wrap{width:min(760px,100%);margin:28px auto}.brand{color:var(--accent);font-weight:800;letter-spacing:.4px;font-size:13px}
+h1{font-size:clamp(27px,6vw,40px);margin:10px 0}p{color:var(--muted);line-height:1.85}
+.card{background:rgba(19,31,50,.97);border:1px solid #2a3b56;border-radius:20px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 55px #0005}
+button{border:0;border-radius:12px;padding:13px 19px;font:inherit;font-weight:750;cursor:pointer;background:var(--accent);color:#071326}
+button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#263750;color:var(--text)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pill{background:#20334e;color:#c8dcff;padding:7px 11px;border-radius:999px;font-size:13px}
+.progress{height:8px;background:#263750;border-radius:20px;overflow:hidden;margin:18px 0 24px}.bar{height:100%;width:0;background:var(--accent);transition:width .25s}
+.question{font-size:clamp(19px,4vw,24px);font-weight:750;line-height:1.7;margin:12px 0 20px}
+.options{display:grid;gap:10px}.option{display:flex;align-items:center;gap:12px;text-align:right;width:100%;background:var(--panel2);color:var(--text);border:1px solid #344965;padding:13px;border-radius:13px;font-weight:600}
+.option.selected{border-color:var(--accent);background:#203a5c}.letter{display:grid;place-items:center;min-width:30px;height:30px;border-radius:9px;background:#304766;color:#dceaff}
+.note{font-size:13px;color:var(--muted)}.hidden{display:none!important}.result{text-align:center}.score{font-size:62px;font-weight:850;color:var(--accent);margin:10px}
+.review{text-align:right;margin-top:24px}.review-item{border-top:1px solid #2b3c55;padding:13px 0;line-height:1.8}.correct{color:var(--good)}.wrong{color:var(--bad)}
+.timer{font-variant-numeric:tabular-nums}
+@media(max-width:480px){body{padding:10px}.wrap{margin:12px auto}.row{align-items:stretch}.row button{flex:1}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">MINDLAB · اختبار التفكير</div>
+  <section id="intro" class="card">
+    <h1>اختبار الذكاء المنطقي</h1>
+    <p>اختبر قدرتك على اكتشاف الأنماط، والاستنتاج، والحساب الذهني، والتفكير المكاني. يتكوّن الاختبار من 15 سؤالاً، ولكل سؤال إجابة واحدة صحيحة.</p>
+    <div class="row" style="margin:22px 0">
+      <span class="pill">15 سؤالاً</span><span class="pill">مستويات متنوعة</span><span class="pill">يعمل دون إنترنت</span>
+    </div>
+    <p class="note">تنبيه: هذا اختبار تدريبي ترفيهي وليس اختبار IQ معتمداً، ولا يمكن تحويل نتيجته إلى درجة ذكاء رسمية.</p>
+    <button id="start">ابدأ الاختبار</button>
+  </section>
+  <section id="quiz" class="card hidden">
+    <div class="row"><span class="pill" id="counter">السؤال 1 من 15</span><span class="pill timer" id="timer">00:00</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="note" id="category"></div>
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <div class="row" style="margin-top:22px"><button class="secondary" id="back">السابق</button><button id="next" disabled>التالي</button></div>
+  </section>
+  <section id="result" class="card result hidden">
+    <div class="brand">اكتمل الاختبار</div><h2>نتيجتك</h2>
+    <div class="score" id="score">0 / 15</div><h3 id="level"></h3><p id="summary"></p>
+    <div class="row" style="justify-content:center;margin-top:22px"><button id="retry">إعادة الاختبار</button><button class="secondary" id="showReview">مراجعة الإجابات</button></div>
+    <div id="review" class="review hidden"></div>
+  </section>
+</main>
+<script>
+"use strict";
+const questions=[
+{c:"الأنماط العددية",q:"ما العدد التالي في السلسلة: 2، 4، 8، 16، ؟",o:["18","24","32","36"],a:2,e:"كل عدد يساوي العدد السابق مضروباً في 2؛ لذلك 16 × 2 = 32."},
+{c:"الاستنتاج المنطقي",q:"كل الورود نباتات، وبعض النباتات سامة. ما الاستنتاج المؤكد؟",o:["كل الورود سامة","بعض الورود سامة","كل الورود نباتات","لا توجد ورود سامة"],a:2,e:"المعلومة المؤكدة الوحيدة هي أن جميع الورود تنتمي إلى مجموعة النباتات."},
+{c:"التصنيف",q:"أي عنصر لا ينتمي إلى المجموعة؟",o:["مثلث","مربع","دائرة","مستطيل"],a:2,e:"الدائرة لا تمتلك أضلاعاً مستقيمة، بخلاف الأشكال الثلاثة الأخرى."},
+{c:"الحساب الذهني",q:"إذا صنع 5 عمال 5 صناديق في 5 دقائق، فكم يحتاج 10 عمال لصنع 10 صناديق بالمعدل نفسه؟",o:["5 دقائق","10 دقائق","15 دقيقة","20 دقيقة"],a:0,e:"كل عامل يصنع صندوقاً واحداً في 5 دقائق؛ يعمل العمال العشرة بالتوازي، فيصنعون 10 صناديق في 5 دقائق."},
+{c:"الأنماط العددية",q:"ما العدد الناقص: 3، 6، 11، 18، 27، ؟",o:["34","36","38","40"],a:2,e:"الفروق بين الأعداد هي 3 ثم 5 ثم 7 ثم 9؛ الفرق التالي 11، وبالتالي 27 + 11 = 38."},
+{c:"الاستنتاج",q:"أحمد أطول من سامي، وسامي أطول من فهد. من الأقصر؟",o:["أحمد","سامي","فهد","لا يمكن تحديد ذلك"],a:2,e:"الترتيب من الأطول إلى الأقصر هو أحمد ثم سامي ثم فهد."},
+{c:"العلاقات",q:"الكتاب بالنسبة إلى القراءة مثل الشوكة بالنسبة إلى:",o:["الكتابة","الأكل","الطبخ","التنظيف"],a:1,e:"الكتاب أداة تُستخدم للقراءة، والشوكة أداة تُستخدم للأكل."},
+{c:"الأنماط الحرفية",q:"ما الحرف التالي في النمط: أ، ج، هـ، ز، ؟",o:["ح","ط","ي","ك"],a:1,e:"النمط يتقدم حرفين في ترتيب الأبجدية العربية: أ، ج، هـ، ز، ثم ط."},
+{c:"التفكير المكاني",q:"مكعب طُليت أوجهه الستة، ثم قُسّم إلى 8 مكعبات متساوية (2×2×2). كم مكعباً صغيراً له وجه مطلي واحد فقط؟",o:["0","4","6","8"],a:0,e:"عند تقسيم المكعب إلى 2×2×2، تقع المكعبات الصغيرة الثمانية كلها عند الزوايا، ولكل منها ثلاثة أوجه مطلية."},
+{c:"المتتاليات",q:"ما العدد التالي: 1، 1، 2، 3، 5، 8، ؟",o:["11","12","13","15"],a:2,e:"كل عدد يساوي مجموع العددين السابقين؛ 5 + 8 = 13."},
+{c:"الاستنتاج الزمني",q:"إذا كان اليوم الذي يسبق أمس هو الاثنين، فما اليوم؟",o:["الثلاثاء","الأربعاء","الخميس","الجمعة"],a:1,e:"إذا كان قبل أمس الاثنين، فأمس الثلاثاء واليوم الأربعاء."},
+{c:"المقارنة",q:"أي كسر هو الأكبر؟",o:["3/5","5/8","2/3","7/12"],a:2,e:"2/3 يساوي تقريباً 0.667، وهو أكبر من 5/8 = 0.625 وبقية الكسور."},
+{c:"حل المشكلات",q:"ثلاثة أصدقاء تقاسموا 24 قطعة بالتساوي، ثم أعطى كل واحد قطعتين. كم قطعة بقيت معهم مجتمعين؟",o:["12","16","18","20"],a:2,e:"أعطوا 3 × 2 = 6 قطع، فتبقى 24 − 6 = 18 قطعة."},
+{c:"الأنماط البصرية",q:"اختر الرمز الذي يكمل النمط: ▲ ■ ▲ ■ ▲ ؟",o:["▲","■","●","◆"],a:1,e:"النمط يتناوب بانتظام بين المثلث ثم المربع."},
+{c:"الحساب والاستنتاج",q:"مجموع عددين 30، والفرق بينهما 8. ما العدد الأكبر؟",o:["11","15","19","22"],a:2,e:"العددان هما 19 و11؛ مجموعهما 30 والفرق بينهما 8."}
+];
+let current=0,answers=Array(questions.length).fill(null),startedAt=0,timerId=null,elapsed=0;
+const $=id=>document.getElementById(id);
+function show(section){["intro","quiz","result"].forEach(id=>$(id).classList.toggle("hidden",id!==section))}
+function render(){
+ const q=questions[current];
+ $("counter").textContent="السؤال "+(current+1)+" من "+questions.length;
+ $("bar").style.width=((current+1)/questions.length*100)+"%";
+ $("category").textContent=q.c;$("question").textContent=q.q;$("options").replaceChildren();
+ q.o.forEach((value,index)=>{
+  const button=document.createElement("button");button.type="button";
+  button.className="option"+(answers[current]===index?" selected":"");
+  const letter=document.createElement("span");letter.className="letter";letter.textContent=["أ","ب","ج","د"][index];
+  const label=document.createElement("span");label.textContent=value;
+  button.append(letter,label);button.setAttribute("aria-pressed",answers[current]===index?"true":"false");
+  button.addEventListener("click",()=>{answers[current]=index;render()});$("options").append(button);
+ });
+ $("back").disabled=current===0;$("next").disabled=answers[current]===null;
+ $("next").textContent=current===questions.length-1?"إنهاء الاختبار":"التالي";
+}
+function updateTimer(){
+ elapsed=Math.floor((Date.now()-startedAt)/1000);
+ $("timer").textContent=String(Math.floor(elapsed/60)).padStart(2,"0")+":"+String(elapsed%60).padStart(2,"0");
+}
+function start(){
+ if(timerId)clearInterval(timerId);current=0;answers=Array(questions.length).fill(null);
+ startedAt=Date.now();elapsed=0;$("timer").textContent="00:00";
+ timerId=setInterval(updateTimer,1000);show("quiz");render();
+}
+function finish(){
+ clearInterval(timerId);timerId=null;updateTimer();
+ const score=answers.reduce((sum,answer,index)=>sum+(answer===questions[index].a?1:0),0);
+ $("score").textContent=score+" / "+questions.length;
+ let level,summary;
+ if(score>=13){level="أداء ممتاز";summary="حققت نتيجة مرتفعة في هذه المجموعة من مسائل التفكير."}
+ else if(score>=10){level="أداء قوي";summary="أجبت عن معظم الأسئلة بصورة صحيحة."}
+ else if(score>=7){level="أداء متوسط";summary="حللت عدداً جيداً من الأسئلة، ويمكنك التحسن بالممارسة."}
+ else{level="فرصة للتطور";summary="راجع تفسيرات الإجابات ثم جرّب الاختبار مرة أخرى."}
+ $("level").textContent=level;$("summary").textContent=summary+" · الزمن: "+$("timer").textContent;
+ $("review").classList.add("hidden");$("showReview").textContent="مراجعة الإجابات";show("result");
+}
+function toggleReview(){
+ const panel=$("review");
+ if(!panel.classList.contains("hidden")){panel.classList.add("hidden");$("showReview").textContent="مراجعة الإجابات";return}
+ panel.replaceChildren();
+ questions.forEach((q,index)=>{
+  const item=document.createElement("div");item.className="review-item";
+  const title=document.createElement("strong");title.textContent=(index+1)+". "+q.q;
+  const status=document.createElement("div");status.className=answers[index]===q.a?"correct":"wrong";
+  status.textContent=answers[index]===q.a?"إجابة صحيحة":"إجابة غير صحيحة";
+  const answer=document.createElement("div");answer.textContent="إجابتك: "+(answers[index]===null?"لم تجب":q.o[answers[index]])+" · الإجابة الصحيحة: "+q.o[q.a];
+  const explanation=document.createElement("div");explanation.className="note";explanation.textContent=q.e;
+  item.append(title,status,answer,explanation);panel.append(item);
+ });
+ panel.classList.remove("hidden");$("showReview").textContent="إخفاء المراجعة";
+}
+$("start").addEventListener("click",start);$("retry").addEventListener("click",start);
+$("back").addEventListener("click",()=>{if(current>0){current--;render()}});
+$("next").addEventListener("click",()=>{if(answers[current]===null)return;if(current<questions.length-1){current++;render()}else finish()});
+$("showReview").addEventListener("click",toggleReview);
+</script>
+</body>
+</html>
